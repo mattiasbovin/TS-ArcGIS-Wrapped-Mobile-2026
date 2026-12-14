@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ArcGIS Wrapped 2026</title>
+<meta name="claude:search" content="ArcGIS Wrapped 2026: en stående årsberättelse för mobilen i Wrapped-stil om året i ArcGIS-plattformen, byggd på 126 publika källor ur ett GIS-teams veckovisa omvärldsbevakning. Årets What's new-genomgångar månad för månad, en topplista över de mest omnämnda produkterna, årets teman, avsked och sex tekniska skiften, följt av datum, spaningar och konferenser 2027 och en blick bakom kulisserna. Helskärmskort som man trycker eller sveper sig igenom, med musik.">
+<meta name="author" content="Mattias Bovin, Esri Sverige">
+<meta name="description" content="Året i ArcGIS-plattformen: releaser, topplista, avsked och tekniska skiften, genom 126 källor ur vår omvärldsbevakning. Technical Solutions, Esri Sverige.">
+<meta name="theme-color" content="#0a2036">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a public year-in-review for a team, told like a festival recap; every number checked, no individuals
+   IDEA   a stack of conference-keynote story cards made of map sheets, one discovery per card
+   PICTURE parcel mosaic, week sequencer, waveform, flow map, iso stack, year ring; each fills the middle of its card
+   COLOUR night #0a2036 and pale sky #eaf4fb alternate, parcel colours by quarter, magenta finale card
+   TYPE   Figtree 900 for numbers, 400/600 for text
+   LAYOUT portrait card: label, number, meaning, picture, two lines; tap or swipe; on a computer the card sits in a phone frame */
+:root{color-scheme:dark;--n:#0a2036;--ni:#eef6fc;--nm:#a3bbcf;--lb:#eaf4fb;--li:#0b2239;--lm:#46607a;--lr:#c9dcea;--blue:#0079c1;--sky:#3fbcee;--grn:#2fa84f;--yel:#f5b400;--org:#f26b3a;--mag:#e3306b;--vio:#7a5ae0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#06182a;color:var(--ni);font:15px/1.45 Figtree,"Avenir Next",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#app{position:fixed;inset:0;display:grid;place-items:center}
+#ph{position:relative;width:100%;height:100%;overflow:hidden;background:var(--n);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@media (min-width:600px) and (min-height:560px){#ph{width:min(440px,calc((100dvh - 40px)*.49));height:min(calc(100dvh - 40px),920px);border-radius:30px;border:1px solid rgba(255,255,255,.16)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.cd{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:calc(58px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.cd.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.cd.d{background:var(--n);color:var(--ni);--ink:var(--ni);--mut:var(--nm);--bg:var(--n);--rl:rgba(255,255,255,.15)}
+.cd.l{background:var(--lb);color:var(--li);--ink:var(--li);--mut:var(--lm);--bg:var(--lb);--rl:var(--lr)}
+.cd.x{background:var(--mag);color:#fff;--ink:#fff;--mut:rgba(255,255,255,.86);--bg:var(--mag);--rl:rgba(255,255,255,.3)}
+.lab{margin:0;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.lab::before{content:"";width:12px;height:12px;border-radius:3px 6px 3px 6px;background:var(--acc,var(--blue))}
+.big{font-weight:900;font-size:clamp(56px,min(23vw,11.5dvh),124px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;color:var(--ink);transform-origin:left bottom}
+.d .big{color:var(--acc);transform:scale(calc(1 + var(--pulse,0)*.02))}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(19px,min(6vw,3.3dvh),27px)}
+.tx{margin:0;font-size:15px}
+.sm{margin:0;font-size:13px;color:var(--mut)}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;line-height:1.38}
+.pts li{padding-left:18px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:2px 5px 2px 5px;background:var(--acc,var(--blue))}
+.src{margin:0;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 12px}
+.src a{color:var(--ink);font-weight:600;min-height:24px;display:inline-flex;align-items:center}
+.fig{position:relative;flex:1 1 auto;min-height:140px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.figh{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.figh>*{margin-block:auto}/* centred when it fits, scrolls from the top when it does not */
+svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .ax{fill:var(--mut);font-size:12px}
+svg .lb{fill:var(--ink);font-size:13px;font-weight:600}
+svg .lbb{fill:var(--ink);font-size:14px;font-weight:800}
+svg .gl{stroke:var(--rl);stroke-width:1}
+svg .ob{stroke:var(--bg);stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:10px;height:10px;border-radius:2px 5px 2px 5px;display:inline-block}
+#bar{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(rgba(6,24,42,.7),rgba(6,24,42,0))}
+#seg{flex:1;display:flex;gap:3px}
+#seg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden;position:relative}
+#seg i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+#seg i.done b{transform:scaleX(1)}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:rgba(6,24,42,.55);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:18px;height:18px}
+.ib[aria-pressed="true"]{opacity:.6}
+#stat{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;background:#06182a;color:#fff;border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:16px;font-size:13px;width:max-content;max-width:90%}
+/* card change: a wave in the next card's colour sweeps out from the tap, then the card's parts rise in turn */
+#fx{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:0}
+#fx.go{animation:fx .62s cubic-bezier(.3,.7,.2,1)}
+@keyframes fx{0%{opacity:1;clip-path:circle(0% at var(--ox) var(--oy))}48%{opacity:1;clip-path:circle(140% at var(--ox) var(--oy))}100%{opacity:0;clip-path:circle(140% at var(--ox) var(--oy))}}
+.cd.in>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.cd.in>.fig,.cd.in>.figh{animation-name:pop;animation-duration:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.cd.in .gr{transform-box:fill-box;transform-origin:center;animation:grow .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(330ms + var(--d,0ms))}
+.cd.in .pp{transform-box:fill-box;transform-origin:center;animation:pp .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(330ms + var(--d,0ms))}
+@keyframes grow{from{transform:scale(1,0)}}
+@keyframes pp{from{transform:scale(0)}}
+#tip{position:fixed;left:0;top:0;z-index:40;max-width:260px;background:#fff;color:#0b2239;font-size:13px;line-height:1.35;padding:7px 9px;border-radius:8px;pointer-events:none}
+</style>
+<div id="app"><div id="ph" aria-roledescription="berättelse">
+<header id="bar">
+  <div id="seg" aria-hidden="true"></div>
+  <button class="ib" id="bMute" type="button" aria-pressed="false" aria-label="Stäng av ljudet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  <button class="ib" id="bPlay" type="button" aria-label="Spela"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="pIcon" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
+</header>
+
+<style>
+#c0 h1{font-size:clamp(34px,min(10.5vw,5.6dvh),50px);font-weight:900;letter-spacing:-.035em;line-height:.96}
+#c0 .fig{min-height:120px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.cta{min-height:48px;padding:0 20px;border-radius:24px;border:0;background:#fff;color:#0a2036;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.cta svg{width:14px;height:14px;fill:currentColor}
+.cta2{min-height:48px;padding:0 18px;border-radius:24px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.pc{transition:fill .25s ease}.pc.hit{fill:#fff}
+.cd.x.b{background:var(--blue);--bg:var(--blue)}
+.leg i.o{background:none;box-shadow:inset 0 0 0 1.8px currentColor;border-radius:50%}.leg i.f{background:currentColor;border-radius:50%}
+.rank{margin:auto 0;padding:0;list-style:none;display:grid;gap:clamp(8px,1.6dvh,14px)}
+.rank li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;column-gap:10px;row-gap:5px;align-items:baseline}
+.rank .n{grid-row:1/3;align-self:center;font-weight:900;font-size:clamp(22px,3.4dvh,30px);line-height:1;letter-spacing:-.03em}
+.rank .nm{font-weight:800;font-size:clamp(15px,2.1dvh,18px);line-height:1.15}
+.rank .v{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.rank .br{grid-column:2/4;height:9px;border-radius:2px 6px 2px 6px;background:rgba(255,255,255,.2);overflow:hidden}
+.rank .br i{display:block;height:100%;width:var(--w);background:#fff;border-radius:inherit;transform-origin:left center}
+.rank li:first-child :is(.n,.nm,.v){color:var(--yel)}.rank li:first-child .br i{background:var(--yel)}.rank li:first-child .nm{font-size:clamp(18px,2.6dvh,22px)}
+.cd.in .rank li{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(330ms + var(--d,0ms))}
+.cd.in .rank .br i{animation:gx .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(450ms + var(--d,0ms))}
+@keyframes gx{from{transform:scaleX(0)}}
+#c20 .fig{flex:0 0 auto;min-height:0;height:clamp(92px,15dvh,140px)}
+.trk{margin:auto 0;padding:0;list-style:none;display:grid}
+.trk li{display:grid;grid-template-columns:1.9em minmax(0,1fr);column-gap:8px;align-items:baseline;padding:clamp(5px,1.1dvh,9px) 0;border-top:1px solid var(--rl)}
+.trk li:first-child{border-top:0}
+.trk .n{font-weight:900;font-size:14px;color:var(--acc);font-variant-numeric:tabular-nums}
+.trk b{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
+.trk .s{display:block;font-size:12.5px;color:var(--mut);line-height:1.3}
+.cd.in .trk li{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(450ms + var(--d,0ms))}
+#f-pro .gx{transform-box:fill-box;transform-origin:left center}.cd.in #f-pro .gx{animation:gx .9s cubic-bezier(.3,.7,.2,1) backwards;animation-delay:.35s}
+.prp{transform-box:fill-box;transform-origin:center;opacity:0}.cd.on .prp{animation:prp 1.9s ease-out infinite;animation-delay:.8s}
+@keyframes prp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+</style>
+<section class="cd d on" id="c0" data-name="Start" data-mix="cover" data-bars="2" style="--acc:var(--sky)">
+  <p class="lab">Technical Solutions, Esri Sverige</p>
+  <h1>ArcGIS Wrapped 2026</h1>
+  <div class="fig" id="f-cover"></div>
+  <p class="tx">Året i ArcGIS-plattformen, sett genom 126 länkar ur vår veckovisa omvärldsbevakning: releaser, favoriter, avsked och skiften.</p>
+  <div class="acts"><button class="cta" id="bStart" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Spela med musik</button><button class="cta2" id="bSelf" type="button">Bläddra själv</button></div>
+  <p class="sm">Tryck till höger för nästa kort, till vänster för föregående. Varje kartbit är en av årets 126 källor, färgad efter tema.</p>
+</section>
+
+<style>
+svg .tn{fill:#fff;font-size:20px;font-weight:900;stroke:rgba(10,32,54,.55)}
+svg .tl{fill:#fff;font-size:13px;font-weight:700;stroke:rgba(10,32,54,.55)}
+.lnk{align-self:flex-start;min-height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--rl);background:transparent;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+</style>
+<section class="cd l" id="c1" data-name="Releaserna" data-mix="light" data-bars="6" style="--acc:var(--blue)">
+  <p class="lab">Årets releaser</p>
+  <div class="big">23</div>
+  <h2>What's new-genomgångar i årets länklista</h2>
+  <div class="fig" id="f-rel"></div>
+  <div class="leg"><span><i class="f"></i>What's new i länklistan, färg efter tema</span><span><i class="o"></i>ny version utan egen genomgång</span></div>
+  <p class="tx">Maj var tätast med sex, när ArcGIS Pro 3.7 och ArcGIS Enterprise 12.1 kom. I november följde Pro 3.8 och Enterprise 12.2.</p>
+</section>
+
+<section class="cd d" id="c20" data-name="Pro 3.8" data-mix="happy" data-bars="6" style="--acc:var(--sky)">
+  <p class="lab">Årets sista släpp</p>
+  <div class="big">3.8</div>
+  <h2>ArcGIS Pro 3.8 kom den 19 november</h2>
+  <div class="fig" id="f-pro"></div>
+  <div class="figh"><ol class="trk" aria-label="Sex nyheter i ArcGIS Pro 3.8"><li style="--d:0ms"><span class="n">01</span><span><b>Arcade-assistenten (beta)</b><span class="s">skriver uttryck utifrån vanlig text</span></span></li><li style="--d:70ms"><span class="n">02</span><span><b>Flytande verktygsfält</b><span class="s">dockas mot valfri sida av fönstret</span></span></li><li style="--d:140ms"><span class="n">03</span><span><b>Tillgängliga layouter</b><span class="s">alt-text, rubriker och läsordning i PDF:en</span></span></li><li style="--d:210ms"><span class="n">04</span><span><b>Dynamiska spatiala frågor</b><span class="s">urvalet följer med när objekten ändras</span></span></li><li style="--d:280ms"><span class="n">05</span><span><b>Plymsimuleringar</b><span class="s">luftföroreningar enligt EPA:s modell AERMOD</span></span></li><li style="--d:350ms"><span class="n">06</span><span><b>Minnesdata som sparas</b><span class="s">memory-dataset följer med projektet</span></span></li></ol></div>
+  <p class="src">*Väntat enligt Esri. <a href="https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/whats-new-and-enhanced-in-arcgis-pro-november-2026" target="_blank" rel="noopener">Nyheter i Pro 3.8</a></p>
+</section>
+
+<section class="cd x b" id="c3" data-name="Topplistan" data-mix="happy" data-bars="5" style="--acc:var(--yel)">
+  <p class="lab">Årets topplista</p>
+  <div class="big">20</div>
+  <h2>källor nämnde ArcGIS Online, årets etta</h2>
+  <div class="figh"><ol class="rank" id="f-top"></ol></div>
+  <p class="sm">Därefter Living Atlas och ArcGIS Reality med fyra vardera. Räknat på produktnamn i titel eller länkadress, och en källa kan nämna flera produkter.</p>
+</section>
+
+<section class="cd d" id="c7" data-name="Ämnena" data-mix="happy" data-bars="5" style="--acc:var(--grn)">
+  <p class="lab">Årets genrer</p>
+  <div class="big">126</div>
+  <h2>publika källor, i sju teman</h2>
+  <div class="fig" id="f-tree"></div>
+  <p class="tx">Arkitektur, drift och säkerhet blev årets största tema, tätt följt av appar och berättande.</p>
+  <button class="lnk" type="button" data-open="sheet">Se alla källor</button>
+</section>
+
+<style>
+.byel{display:grid;gap:12px}
+.byel h3{margin:0 0 2px;font-size:15px;line-height:1.25}
+.byel h3 span{color:var(--mut);font-weight:600}
+.byel ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.35}
+</style>
+<section class="cd l" id="c8" data-name="Avskeden" data-mix="happy" data-bars="6" style="--acc:var(--org)">
+  <p class="lab">Avskeden</p>
+  <div class="big">12</div>
+  <h2>källor handlade om att fasa ut eller flytta</h2>
+  <div class="figh"><div class="byel" id="f-bye"></div></div>
+  <p class="sm">Ersättaren står efter pilen. *Väntat datum enligt Esri.</p>
+</section>
+
+<section class="cd d" id="c9" data-name="Skifte: realtid" data-mix="happy" data-bars="6" style="--acc:var(--org)">
+  <p class="lab">Skifte: realtid</p>
+  <div class="big">2031</div>
+  <h2>Realtid flyttar från GeoEvent Server till Velocity</h2>
+  <div class="fig" id="f-rt"></div>
+  <ul class="pts"><li>Velocity finns i ArcGIS Enterprise sedan version 12.1.</li><li>GeoEvent Server: sista version 12.3*, borta i 12.4* och pensioneras 2031*.</li></ul>
+  <p class="src">*Väntat enligt Esri. <a href="https://www.esri.com/arcgis-blog/products/ext-server-geoevent/announcements/announcement-deprecation-of-arcgis-geoevent-server" target="_blank" rel="noopener">Läs mer</a></p>
+</section>
+
+<section class="cd l" id="c10" data-name="Skifte: fältarbete" data-mix="happy" data-bars="6" style="--acc:var(--mag)">
+  <p class="lab">Skifte: fältarbete</p>
+  <div class="big">1&nbsp;min</div>
+  <h2>Fältappar för en ny generation</h2>
+  <div class="fig" id="f-falt"></div>
+  <ul class="pts"><li>ArcGIS Field Maps 26.3 delar senaste position varje minut via satellit där mobilnätet tar slut, direkt från telefonen om operatören har satellittjänst.</li><li>Survey123 Mobile och Studio tar över, och Workforce ersätts av uppgifter i Field Maps.</li></ul>
+  <p class="src"><a href="https://www.esri.com/arcgis-blog/products/field-mobility/field-mobility/share-location-beyond-cellular-coverage-with-arcgis-field-maps" target="_blank" rel="noopener">Satellit</a><a href="https://www.esri.com/arcgis-blog/products/survey123/announcements/arcgis-survey123-mobile-survey123-studio-experience-the-next-generation" target="_blank" rel="noopener">Survey123</a><a href="https://www.esri.com/arcgis-blog/products/field-maps/field-mobility/arcgis-workforce-is-retired" target="_blank" rel="noopener">Workforce</a></p>
+</section>
+
+<section class="cd d" id="c11" data-name="Skifte: bilddata och 3D" data-mix="happy" data-bars="6" style="--acc:var(--yel)">
+  <p class="lab">Skifte: bilddata och 3D</p>
+  <div class="big">5</div>
+  <h2>produkttyper ur samma bilder, i egen miljö</h2>
+  <div class="fig" id="f-3d"></div>
+  <ul class="pts"><li>ArcGIS Reality Server kom med Enterprise 12.2 i november och bearbetar bilderna lokalt eller i eget moln.</li></ul>
+  <p class="src"><a href="https://www.esri.com/arcgis-blog/products/arcgis-reality-server/imagery/arcgis-reality-server-is-now-available" target="_blank" rel="noopener">Läs mer</a></p>
+</section>
+
+<section class="cd l" id="c12" data-name="Skifte: AI" data-mix="happy" data-bars="6" style="--acc:var(--vio)">
+  <p class="lab">Skifte: AI</p>
+  <div class="big">12</div>
+  <h2>av 126 källor handlade om AI-verktyg och AI-modeller</h2>
+  <div class="fig" id="f-ai"></div>
+  <ul class="pts"><li>Semantisk sökning (beta) hittar innehåll efter betydelse i stället för exakta ord.</li><li>Embeddings i analysverktygen och en MCP-server med dokumentationen för utvecklare.</li></ul>
+  <p class="src" id="ai-cap"></p>
+</section>
+
+<section class="cd d" id="c13" data-name="Skifte: data" data-mix="happy" data-bars="6" style="--acc:var(--sky)">
+  <p class="lab">Skifte: data</p>
+  <div class="big">4</div>
+  <h2>FME-släpp per år, och data i molnformat</h2>
+  <div class="fig" id="f-ring"></div>
+  <ul class="pts"><li>FME heter nu år och ordning: 2026.1 till 2026.4.</li><li>Data Pipelines i Enterprise 12.1 och Overture Maps som Parquet-lager.</li></ul>
+  <p class="src"><a href="https://community.safe.com/product-updates/coming-this-march-a-simpler-more-predictable-fme-release-versioning-model-39931" target="_blank" rel="noopener">FME</a><a href="https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/overture-maps-data-as-parquet-feature-layers-early-access" target="_blank" rel="noopener">Overture</a></p>
+</section>
+
+<style>
+.train{position:relative;display:grid;gap:10px;padding-left:30px}
+.train::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--blue)}
+.st{position:relative}
+.st::before{content:"";position:absolute;left:-30px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+.st.fu::before{background:var(--bg);border:3px solid var(--blue)}
+.st b{font-size:15.5px;font-weight:800}
+.st .dt{font-size:12.5px;color:var(--mut);font-weight:600;margin-left:6px}
+.st p{margin:1px 0 0;font-size:13px;line-height:1.35}
+</style>
+<section class="cd l" id="c14" data-name="Skifte: drift och arkitektur" data-mix="happy" data-bars="6" style="--acc:var(--blue)">
+  <p class="lab">Skifte: drift och arkitektur</p>
+  <div class="big">24</div>
+  <h2>källor om arkitektur, drift och säkerhet</h2>
+  <div class="figh"><div class="train" id="f-train"></div></div>
+  <ul class="pts"><li>Pro 3.8 samlade Roads and Highways och Pipeline Referencing i ArcGIS Linear Referencing.</li></ul>
+  <p class="src">*Väntat enligt Esri. <a href="https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/arcgis-pro-3-7-moves-to-net-10" target="_blank" rel="noopener">.NET 10</a><a href="https://doc.esri.com/en/arcgis-pro/3.8/help/data/linear-referencing/get-started-with-arcgis-linear-referencing.html" target="_blank" rel="noopener">Linear Referencing</a></p>
+</section>
+
+<style>
+.rows{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.rows li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 8px;border-radius:3px 9px 3px 9px;font-size:13.5px;line-height:1.3}
+.rows li b{font-weight:800;white-space:nowrap}
+.rows li small{display:block;opacity:.85;font-size:12px}
+.rows .r{background:#f26b3a;color:#0a2036}.rows .e{background:#3fbcee;color:#0a2036}.rows .f{background:#7fd08f;color:#0a2036}
+.rows .u{background:rgba(255,255,255,.08);padding:4px 8px;font-size:13px}.rows em{font-style:normal;opacity:.78;font-size:12px}.rows .u.k{background:#f5b400;color:#0a2036}
+.rows .s{background:#e3306b;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+</style>
+<section class="cd d" id="c15" data-name="2027" data-mix="finale" data-bars="6" style="--acc:var(--mag)">
+  <p class="lab">Utsikt</p>
+  <div class="big">2027</div>
+  <h2>Datum att ha koll på</h2>
+  <div class="figh"><ul class="rows" id="f-dates"></ul></div>
+  <p class="sm">*Väntat enligt Esri. Datum kan flyttas, så stäm av mot källan.</p>
+</section>
+
+<style>
+/* spaningar: three cards, each with a motif in its own colour and a link to the card it rests on */
+.spq{display:grid;gap:10px;margin-block:auto}
+.sq{display:grid;grid-template-columns:clamp(82px,25%,112px) minmax(0,1fr);background:#fff;border-radius:4px 18px 4px 18px;overflow:hidden;box-shadow:0 1px 0 var(--lr),0 12px 28px -20px rgba(10,32,54,.55)}
+.mq{display:block;width:100%;height:100%;min-height:96px;background:var(--c)}
+.sqb{display:flex;flex-direction:column;gap:4px;padding:11px 13px 12px;min-width:0}
+.sqn{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--c)}
+.sqb h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;color:var(--li)}
+.sqb p{margin:0;font-size:13.5px;line-height:1.4;color:var(--lm)}
+.sq .via{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sq .via button{min-height:30px;padding:0 11px;border-radius:15px;border:1.5px solid var(--lr);background:transparent;color:var(--li);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.sq .via button::after{content:" →"}
+.sq .via button:hover,.sq .via button:focus-visible{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.cd.in .sq{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(300ms + var(--d,0ms))}
+.cd.on .mq .flow{animation:flow 1.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@media (max-height:700px){.spq{gap:8px}.sq{grid-template-columns:70px minmax(0,1fr)}.sqb{padding:8px 11px 9px;gap:3px}.sqb h3{font-size:15px}.sqb p{font-size:12.5px;line-height:1.35}.sq .via button{min-height:28px;font-size:12px}}
+</style>
+<section class="cd l" id="c16" data-name="Spaningar" data-mix="finale" data-bars="6" style="--acc:var(--vio)">
+  <p class="lab">Vår spaning</p>
+  <div class="big">3</div>
+  <h2>saker vi tror präglar 2027</h2>
+  <div class="figh"><div class="spq">
+    <article class="sq" style="--c:#f26b3a;--d:0ms"><svg class="mq" viewBox="0 0 120 120" role="img" aria-label="Tre verktyg på väg till sina efterträdare"><path class="flow" d="M33 34H86" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/><path d="M83 29.5l6 4.5-6 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="pp" style="--d:0ms" cx="23" cy="34" r="6.5" fill="none" stroke="#0a2036" stroke-width="2.3" stroke-dasharray="3 2.4"/><circle class="pp" style="--d:240ms" cx="99" cy="34" r="7.5" fill="#fff" stroke="#0a2036" stroke-width="2.3"/><path class="flow" d="M33 60H86" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/><path d="M83 55.5l6 4.5-6 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="pp" style="--d:120ms" cx="23" cy="60" r="6.5" fill="none" stroke="#0a2036" stroke-width="2.3" stroke-dasharray="3 2.4"/><circle class="pp" style="--d:360ms" cx="99" cy="60" r="7.5" fill="#fff" stroke="#0a2036" stroke-width="2.3"/><path class="flow" d="M33 86H86" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/><path d="M83 81.5l6 4.5-6 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="pp" style="--d:240ms" cx="23" cy="86" r="6.5" fill="none" stroke="#0a2036" stroke-width="2.3" stroke-dasharray="3 2.4"/><circle class="pp" style="--d:480ms" cx="99" cy="86" r="7.5" fill="#fff" stroke="#0a2036" stroke-width="2.3"/></svg><div class="sqb"><span class="sqn">01</span><h3>Ett migreringsår</h3><p>Web AppBuilder, GeoEvent Server och Workforce har slutdatum. Den som inventerar och migrerar appar och flöden i god tid slipper stressen.</p><div class="via"><button type="button" data-go="c8">Se avskeden</button></div></div></article>
+    <article class="sq" style="--c:#7a5ae0;--d:140ms"><svg class="mq" viewBox="0 0 120 120" role="img" aria-label="En AI-nod som hämtar sina svar ur källor"><path class="flow" d="M33 38L45 54" stroke="#fff" stroke-width="2.2" stroke-dasharray="4 8" stroke-linecap="round" fill="none"/><path class="flow" d="M33 82L45 66" stroke="#fff" stroke-width="2.2" stroke-dasharray="4 8" stroke-linecap="round" fill="none"/><path class="flow" d="M87 38L75 54" stroke="#fff" stroke-width="2.2" stroke-dasharray="4 8" stroke-linecap="round" fill="none"/><path class="flow" d="M87 82L75 66" stroke="#fff" stroke-width="2.2" stroke-dasharray="4 8" stroke-linecap="round" fill="none"/><g class="pp" style="--d:0ms"><rect x="16" y="20" width="16" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M19.5 26h9M19.5 30h9M19.5 34h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g><g class="pp" style="--d:110ms"><rect x="16" y="80" width="16" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M19.5 86h9M19.5 90h9M19.5 94h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g><g class="pp" style="--d:220ms"><rect x="88" y="20" width="16" height="20" rx="2.5" fill="#fff" stroke="#fff" stroke-width="2.2"/><path d="M91.5 30l3 3 6-7" fill="none" stroke="#7a5ae0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pp" style="--d:330ms"><rect x="88" y="80" width="16" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M91.5 86h9M91.5 90h9M91.5 94h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g><g class="pp" style="--d:300ms"><circle cx="60" cy="60" r="17" fill="#fff"/><text x="60" y="65" text-anchor="middle" font-size="14" font-weight="900" fill="#7a5ae0" style="stroke:none">AI</text></g></svg><div class="sqb"><span class="sqn">02</span><h3>AI kopplas till rätt källor</h3><p>Semantisk sökning, embeddings och agenter med dokumentationen som källa gör AI mer granskningsbar.</p><div class="via"><button type="button" data-go="c12">Se AI-skiftet</button></div></div></article>
+    <article class="sq" style="--c:#2fa84f;--d:280ms"><svg class="mq" viewBox="0 0 120 120" role="img" aria-label="Realtidsflöden och 3D-lager inom en egen miljö"><path class="flow" d="M8 104C26 104 28 58 35 58" stroke="#fff" stroke-width="6" stroke-dasharray="0 11" stroke-linecap="round" fill="none"/><polygon points="103.0,58.0 86.5,86.6 53.5,86.6 37.0,58.0 53.5,29.4 86.5,29.4" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><polygon class="pp" style="--d:0ms" points="45,67 57,61 69,67 57,73" fill="rgba(255,255,255,.45)" stroke="#0a2036" stroke-width="1.5" stroke-linejoin="round"/><polygon class="pp" style="--d:120ms" points="45,59 57,53 69,59 57,65" fill="rgba(255,255,255,.75)" stroke="#0a2036" stroke-width="1.5" stroke-linejoin="round"/><polygon class="pp" style="--d:240ms" points="45,51 57,45 69,51 57,57" fill="#fff" stroke="#0a2036" stroke-width="1.5" stroke-linejoin="round"/><g class="pp" style="--d:360ms"><rect x="74" y="47" width="17" height="6.5" rx="1.5" fill="#0a2036"/><circle cx="77.5" cy="50.25" r="1.3" fill="#7fd08f"/></g><g class="pp" style="--d:450ms"><rect x="74" y="56" width="17" height="6.5" rx="1.5" fill="#0a2036"/><circle cx="77.5" cy="59.25" r="1.3" fill="#7fd08f"/></g><g class="pp" style="--d:540ms"><rect x="74" y="65" width="17" height="6.5" rx="1.5" fill="#0a2036"/><circle cx="77.5" cy="68.25" r="1.3" fill="#7fd08f"/></g></svg><div class="sqb"><span class="sqn">03</span><h3>Mer i egen miljö</h3><p>Både realtid och verklighetsmodellering finns nu självhostat, för verksamheter med höga krav på var data får finnas.</p><div class="via"><button type="button" data-go="c9">Se realtid</button><button type="button" data-go="c11">Se 3D</button></div></div></article>
+  </div></div>
+  <p class="sm">Vår bedömning, inte Esris besked.</p>
+</section>
+
+<section class="cd d" id="c17" data-name="Konferenser 2027" data-mix="finale" data-bars="7" style="--acc:var(--yel)">
+  <p class="lab">Ses vi där?</p>
+  <div class="big">14</div>
+  <h2>Esri-konferenser 2027, och Användardagen</h2>
+  <div class="figh"><ul class="rows" id="f-conf"></ul></div>
+</section>
+
+<style>
+.roll{margin:0;font-size:14px;color:var(--mut)}
+.x .cta{background:#fff;color:#e3306b}
+.x .cta2{border-color:rgba(255,255,255,.7)}
+.by{margin:0;font-size:14.5px;line-height:1.45;font-weight:600}.by a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section class="cd l" id="c2" data-name="Bakom Wrapped" data-mix="finale" data-bars="5" style="--acc:var(--sky)">
+  <p class="lab">Bakom Wrapped</p>
+  <div class="big">40</div>
+  <h2>inlägg från Technical Solutions under 2026</h2>
+  <div class="fig" id="f-vol"></div>
+  <div class="leg bleg"></div>
+  <p class="tx">Varje vecka läser vårt team in sig på ArcGIS-nyheterna och delar det viktigaste. Det blev 14&nbsp;106 ord och 126 publika källor, underlaget för den här Wrapped.</p>
+</section>
+
+<section class="cd x" id="c18" data-name="Tack" data-mix="end" data-bars="6" style="--acc:#ffffff">
+  <div class="figh" style="gap:10px"><div style="margin-block:0;display:flex;flex-direction:column;gap:10px">
+    <p class="lab" style="--acc:#fff">Eftertexter</p>
+    <div class="big" style="font-size:clamp(72px,min(30vw,15dvh),150px)">Tack</div>
+    <h2>för att du följde med genom ArcGIS-året 2026</h2>
+    <p class="tx">Technical Solutions på Esri Sverige är sju kollegor som turas om att bevaka ArcGIS-plattformen, vecka för vecka.</p>
+    <p class="by">Skapad av Mattias Bovin, lösningsexpert på Esri Sverige.<br>Kontakt: <a href="mailto:mattias.bovin@esri.se">mattias.bovin@esri.se</a></p>
+    <div class="acts"><button class="cta" id="bAgain" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Spela igen</button><button class="cta2" type="button" data-open="sheet">Alla 126 källor</button></div>
+    <p class="sm" style="margin-top:6px">Underlaget är de 126 publika källor som teamet delade i 40 inlägg under 2026. Produkter räknas på namn i titel eller länkadress, What's new efter månaden i titeln eller publiceringsdatumet. Datum och funktioner kommer från Esris och Safe Softwares egna sidor.</p>
+    <p class="sm">Musik: ”harmony_mau5y_F#m_128” av harrisonlace och ”cute happy background music” av seth_makes_sounds, båda CC0 via Freesound. Finalen är egenkomponerad och trummorna syntetiserade.</p>
+  </div></div>
+</section>
+
+<style>
+#sheet{position:absolute;inset:0;z-index:30;background:var(--lb);color:var(--li);--ink:var(--li);--mut:var(--lm);--bg:var(--lb);--rl:var(--lr);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px 0;color-scheme:light}
+#sheet[hidden]{display:none}
+#sheet header{display:flex;align-items:center;gap:10px}
+#sheet h2{flex:1;font-size:20px}
+#sheet .close{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--lr);background:#fff;color:var(--li);font-size:20px;cursor:pointer}
+.flt{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.chip{flex:none;min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--lr);background:#fff;color:var(--li);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:2px 5px 2px 5px}
+.chip[aria-pressed="true"]{background:var(--li);color:#fff;border-color:var(--li)}
+#q{font:inherit;font-size:16px;min-height:42px;width:100%;padding:0 14px;border-radius:21px;border:1.5px solid var(--lr);background:#fff;color:var(--li)}
+#acount{margin:6px 0 0}
+#alist{flex:1;overflow:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+#alist h3{margin:14px 0 4px;font-size:15px}
+#alist ul{margin:0;padding:0;list-style:none}
+#alist li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 9px;padding:7px 0;border-top:1px solid var(--lr)}
+#alist .sw{width:10px;height:10px;margin-top:5px;border-radius:2px 5px 2px 5px}
+#alist a{font-weight:600;font-size:14px;line-height:1.35}
+#alist small{grid-column:2;font-size:12px;color:var(--lm)}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
+  <header><h2 id="shT">Alla 126 källor</h2><button class="close" type="button" id="shClose" aria-label="Stäng">×</button></header>
+  <div class="flt" id="chips" role="group" aria-label="Filtrera på tema"></div>
+  <input id="q" type="search" placeholder="Sök, t.ex. Velocity eller FME" aria-label="Sök i källorna" autocomplete="off">
+  <p class="sm" id="acount" aria-live="polite"></p>
+  <div id="alist"></div>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<div id="stat" hidden></div>
+</div></div>
+<div id="tip" role="tooltip" hidden></div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;padding:16px;background:#fff;color:#0b2239">Den här berättelsen behöver JavaScript.</p></noscript>
+
+<script>
+{
+/* team-level data only: words and links per post, no dates or names */
+const P=[[237,7],[273,8],[268,6],[176,5],[167,4],[252,4],[272,6],[333,8],[211,3],[164,4],[220,4],[106,3],[223,3],[364,11],[414,9],[139,4],[528,8],[446,14],[296,5],[348,5],[373,3],[657,6],[99,2],[798,17],[123,2],[553,1],[398,8],[364,14],[631,19],[290,3],[249,4],[650,8],[264,7],[699,7],[121,2],[716,7],[272,4],[598,7],[428,5],[386,4]];
+const SRC=[[1,"https://www.esri.com/arcgis-blog/products/survey123/field-mobility/get-ready-for-the-next-generation-of-arcgis-survey123","Get ready for the next generation of ArcGIS Survey123","esri.com","C",""],[1,"https://www.esri.com/arcgis-blog/products/arcgis/imagery/whats-new-in-oriented-imagery-november-2025-new-navigation-and-measurement-tools","What's new in oriented imagery (November 2025): new navigation and measurement tools","esri.com","E",""],[1,"https://www.gim-international.com/content/article/a-deeper-understanding-of-the-world-to-design-a-better-future","A deeper understanding of the world to design a better future","gim-international.com","G",""],[1,"https://www.esri.com/arcgis-blog/products/arcgis-velocity/real-time/introducing-arcgis-velocity-for-arcgis-enterprise-public-beta","Introducing ArcGIS Velocity for ArcGIS Enterprise public beta","esri.com","C",""],[1,"https://www.esri.com/arcgis-blog/products/field-maps/field-mobility/arcgis-field-maps-a-quick-start-guide-for-tasks","ArcGIS Field Maps a quick start guide for tasks","esri.com","C",""],[1,"https://www.esri.com/arcgis-blog/products/developers/announcements/whats-new-with-the-arcgis-geocoding-service-explore-january-2026-updates","What's new with the ArcGIS geocoding service: explore January 2026 updates","esri.com","F",""],[1,"https://www.esri.com/arcgis-blog/products/arcgis-online/mapping/dynamic-scale-based-sizing","Dynamic scale based sizing","esri.com","G",""],[1,"https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/get-started-with-modelbuilder-in-arcgis-pro","Get started with ModelBuilder in ArcGIS Pro","esri.com","G",""],[1,"https://www.esri.com/arcgis-blog/products/arcgis-online/geoai/mastering-field-calculations-with-the-ai-arcade-assistant","Mastering field calculations with the AI Arcade assistant","esri.com","D","a"],[1,"https://www.esri.com/arcgis-blog/products/story-maps/constituent-engagement/build-a-connection-with-your-storys-audience","Build a connection with your story's audience","esri.com","B",""],[1,"https://www.esri.se/arcgis-bloggen/2025/12/11/arcgis-flight-datainsamling-dronare/","ArcGIS Flight: datainsamling med drönare","esri.se","E",""],[1,"https://www.esri.se/arcgis-bloggen/2026/01/19/arcgis-enterprise-12-webbappar-uppgradering/","ArcGIS Enterprise 12: uppgradera webbappar","esri.se","A",""],[1,"https://www.esri.se/arcgis-bloggen/2025/12/17/webbinar-kraften-i-analys-med-arcgis/","Webbinar: kraften i analys med ArcGIS","esri.se","G",""],[2,"https://www.esri.com/content/dam/esrisites/en-us/media/products/arcgis-pro-issues-addressed/arcgis-pro-3-6-issues-addressed.pdf","ArcGIS Pro 3.6 issues addressed (PDF)","esri.com","A",""],[2,"https://www.esri.com/arcgis-blog/products/arcgis-pro/3d-gis/create-a-3d-printable-stl-with-arcgis-pro","Create a 3D printable STL with ArcGIS Pro","esri.com","E",""],[2,"https://www.esri.com/arcgis-blog/products/experience-builder/arcade/try-advanced-formatting","Try advanced formatting","esri.com","B",""],[2,"https://www.esri.com/training/catalog/6941dcfd92647273338a0100/get-the-most-from-cad-and-bim-data-in-arcgis/","Get the most from CAD and BIM data in ArcGIS","esri.com","E",""],[2,"https://www.esri.com/arcgis-blog/products/arcgis-hub/announcements/deprecation-notice-for-arcgis-hub-classic-edit-mode","Deprecation notice for ArcGIS Hub classic edit mode","esri.com","B","r"],[2,"https://www.esri.com/arcgis-blog/products/web-appbuilder/announcements/arcgis-web-appbuilder-in-arcgis-online-retirement-extended","ArcGIS Web AppBuilder in ArcGIS Online retirement extended","esri.com","B","r"],[2,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/administration/arcgis-enterprise-in-the-cloud-deployment-automation-tools-and-best-practices","ArcGIS Enterprise in the cloud deployment automation tools and best practices","esri.com","A",""],[2,"https://www.esri.com/arcgis-blog/products/arcgis-storymaps/constituent-engagement/whats-new-in-arcgis-storymaps-february-2026","What's new in ArcGIS StoryMaps February 2026","esri.com","B",""],[2,"https://www.esri.com/arcgis-blog/products/arcgis-storymaps/announcements/classic-story-map-transition-timeline-december-2022","Classic story map transition timeline December 2022","esri.com","B","r"],[2,"https://doc.arcgis.com/en/arcgis-online/manage-data/replacement-items.htm","Replacement items (ArcGIS Online-dokumentation)","doc.arcgis.com","F",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/whats-new-in-arcgis-online-february-2026","What's new in ArcGIS Online February 2026","esri.com","G",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis-online/administration/how-to-manage-storage-credits-in-your-arcgis-online-organization","How to manage storage credits in your ArcGIS Online organization","esri.com","A",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis-online/mapping/make-time-for-time-based-layer-visibility-in-map-viewer","Make time for time based layer visibility in Map Viewer","esri.com","G",""],[3,"https://support.esri.com/en-us/knowledge-base/deprecation-widgets-in-arcgis-maps-sdk-for-javascript-000040437","Deprecation widgets in ArcGIS Maps SDK for JavaScript","support.esri.com","D","r"],[3,"https://www.esri.com/arcgis-blog/products/field-maps/field-mobility/whats-new-in-arcgis-field-maps-february-2026","What's new in ArcGIS Field Maps February 2026","esri.com","C",""],[3,"https://www.esri.com/arcgis-blog/products/experience-builder/announcements/whats-new-in-arcgis-experience-builder-february-2026","What's new in ArcGIS Experience Builder February 2026","esri.com","B",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/data-management/from-information-to-insight-three-strategies-for-integrating-data-with-arcgis","From information to insight: three strategies for integrating data with ArcGIS","esri.com","F",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/developers/keeping-enterprise-systems-in-sync-with-service-interceptors","Keeping enterprise systems in sync with service interceptors","esri.com","F",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis/analytics/building-and-operating-modern-well-architected-arcgis-systems","Building and operating modern well architected ArcGIS systems","esri.com","A",""],[3,"https://community.safe.com/product-updates/coming-this-march-a-simpler-more-predictable-fme-release-versioning-model-39931","Coming this March: a simpler, more predictable FME release versioning model","community.safe.com","F",""],[3,"https://community.safe.com/product-updates/fme-2026-1-feature-highlights-40103","FME 2026.1 feature highlights","community.safe.com","F",""],[3,"https://www.safe.com/company-updates/announcements/our-2025-gartner-magic-quadrant-recognition-evolving-through-innovation-and-customer-obsession/","Our 2025 Gartner Magic Quadrant recognition","safe.com","F",""],[3,"https://www.esri.com/arcgis-blog/products/field-maps/field-mobility/add-geospatial-pdfs-to-your-field-maps-workflows","Add geospatial PDFs to your ArcGIS Field Maps workflows","esri.com","C",""],[3,"https://www.esri.com/arcgis-blog/products/arcgis-storymaps/constituent-engagement/whats-new-in-arcgis-storymaps-march-2026","What's new in ArcGIS StoryMaps March 2026","esri.com","B",""],[3,"https://www.esri.com/arcgis-blog/products/developers/developers/federal-technical-webinar-series","Federal technical webinar series","esri.com","D",""],[4,"https://www.esri.com/arcgis-blog/products/arcgis-online/administration/introducing-arcgis-admin-insights","Introducing ArcGIS admin insights","esri.com","A",""],[4,"https://www.esri.com/arcgis-blog/products/arcgis-online/data-management/how-publishing-paths-determine-coordinate-systems-in-hosted-feature-layers","How publishing paths determine coordinate systems in hosted feature layers","esri.com","F",""],[4,"https://www.esri.com/arcgis-blog/products/arcgis-online/imagery/choosing-the-perfect-imagery-layer","Choosing the perfect imagery layer","esri.com","E",""],[4,"https://www.esri.se/arcgis-bloggen/webbinar-kom-igang-med-python-i-arcgis/","Webbinar: kom igång med Python i ArcGIS","esri.se","D",""],[4,"https://www.esri.com/arcgis-blog/products/trust-arcgis/administration/april2026_security_bulletin","April 2026 security bulletin","esri.com","A",""],[4,"https://www.esri.com/arcgis-blog/products/ops-dashboard/real-time/advice-for-clear-and-effective-dashboard-design","Advice for clear and effective dashboard design","esri.com","B",""],[4,"https://www.esri.com/arcgis-blog/products/arcgis/administration/making-sense-of-workload-separation-in-arcgis","Making sense of workload separation in ArcGIS","esri.com","A",""],[4,"https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/modernizing-arcgis-pro-vdi-hyper-v","Modernizing ArcGIS Pro: VDI and Hyper-V","esri.com","A",""],[4,"https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/arcgis-instant-apps-introducing-gallery","ArcGIS Instant Apps introducing gallery","esri.com","B",""],[4,"https://www.esri.com/arcgis-blog/products/microsoft-365/announcements/whats-new-in-arcgis-for-microsoft-365-april-2026","What's new in ArcGIS for Microsoft 365 April 2026","esri.com","B",""],[5,"https://www.esri.com/arcgis-blog/products/arcgis-pro/3d-gis/from-bim-to-dashboard-building-a-3d-construction-progress-dashboard-with-arcgis","From BIM to dashboard: building a 3D construction progress dashboard with ArcGIS","esri.com","E",""],[5,"https://www.esri.com/arcgis-blog/products/story-maps/constituent-engagement/how-to-create-an-accessible-story-structure-in-arcgis-storymaps","How to create an accessible story structure in ArcGIS StoryMaps","esri.com","B",""],[5,"https://www.esri.com/arcgis-blog/products/arcgis/administration/ai-enhanced-support-form-live","AI-enhanced support form live","esri.com","D","a"],[5,"https://www.esri.com/arcgis-blog/products/ext-server-geoevent/announcements/announcement-deprecation-of-arcgis-geoevent-server","Announcement deprecation of ArcGIS GeoEvent Server","esri.com","C","r"],[5,"https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/arcgis-pro-3-7-moves-to-net-10","ArcGIS Pro 3.7 moves to .NET 10","esri.com","A",""],[5,"https://www.esri.com/arcgis-blog/products/announcements/announcements/whats-new-and-improved-in-arcgis-pro-may-2026","What's new and improved in ArcGIS Pro May 2026","esri.com","G",""],[5,"https://doc.esri.com/en/arcgis-pro/latest/help/projects/system-favorites.html","System favorites (ArcGIS Pro-dokumentation)","doc.esri.com","G",""],[5,"https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/a-new-way-to-work-with-offline-help","A new way to work with offline help","esri.com","G",""],[5,"https://www.esri.com/arcgis-blog/products/drone2map/imagery/whats-new-in-arcgis-drone2map-2026-1","What's new in ArcGIS Drone2Map 2026.1","esri.com","E",""],[5,"https://doc.esri.com/en/arcgis-enterprise/latest/introduction/what-is-arcgis-enterprise-.html","What is ArcGIS Enterprise (dokumentation)","doc.esri.com","A",""],[5,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/announcements/whats-new-in-arcgis-enterprise-12-1","What's new in ArcGIS Enterprise 12.1","esri.com","A",""],[5,"https://www.esri.com/arcgis-blog/products/monitor/administration/whats-new-in-arcgis-monitor-2026-0","What's new in ArcGIS Monitor 2026.0","esri.com","A",""],[5,"https://www.esri.com/arcgis-blog/products/arcgis-velocity/announcements/introducing-arcgis-velocity-for-arcgis-enterprise","Introducing ArcGIS Velocity for ArcGIS Enterprise","esri.com","C",""],[5,"https://www.esri.com/arcgis-blog/products/arcgis/imagery/whats-new-in-reality-mapping-may-2026","What's new in reality mapping May 2026","esri.com","E",""],[6,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/administration/may-2026-arcgis-security-bulletin","May 2026 ArcGIS security bulletin","esri.com","A",""],[6,"https://www.esri.com/arcgis-blog/products/arcgis-storymaps/constituent-engagement/whats-new-in-arcgis-storymaps-may-2026","What's new in ArcGIS StoryMaps May 2026","esri.com","B",""],[6,"https://www.esri.com/arcgis-blog/products/survey123/announcements/arcgis-survey123-mobile-survey123-studio-experience-the-next-generation","ArcGIS Survey123 Mobile and Survey123 Studio: experience the next generation","esri.com","C",""],[6,"https://doc.arcgis.com/en/experience-builder/12.1/configure-widgets/branch-version-editing-widget.htm","Branch version editing widget (Experience Builder 12.1-dokumentation)","doc.arcgis.com","B",""],[6,"https://www.esri.com/arcgis-blog/products/experience-builder/announcements/deprecation-notice-branch-version-management-widget-in-arcgis-experience-builder","Deprecation notice branch version management widget in ArcGIS Experience Builder","esri.com","B","r"],[6,"https://www.esri.com/arcgis-blog/products/arcgis-pro/data-management/introducing-support-for-document-databases-in-arcgis-pro-and-arcgis-enterprise","Introducing support for document databases in ArcGIS Pro and ArcGIS Enterprise","esri.com","F",""],[6,"https://www.esri.com/arcgis-blog/products/trust-arcgis/administration/june-2026-arcgis-security-bulletin","June 2026 ArcGIS security bulletin","esri.com","A",""],[6,"https://www.esri.com/arcgis-blog/products/field-maps/field-mobility/best-practices-for-managing-mobile-releases","Best practices for managing mobile releases","esri.com","C",""],[6,"https://www.esri.com/training/catalog/6a03afbe268c4fd4bc341070/make-an-impact-with-enterprise-gis/","Make an impact with enterprise GIS","esri.com","A",""],[6,"https://community.safe.com/product-updates/fme-2026-2-feature-highlights-40528","FME 2026.2 feature highlights","community.safe.com","F",""],[6,"https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/whats-new-in-arcgis-online-june-2026","What's new in ArcGIS Online June 2026","esri.com","G",""],[7,"https://www.esri.com/arcgis-blog/products/arcgis-solutions/announcements/introducing-the-waze-live-alerts-data-pipeline","Introducing the Waze live alerts data pipeline","esri.com","C",""],[7,"https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/analyze-map-pane-part-one","Analyze map pane part one","esri.com","G",""],[7,"https://www.esri.com/arcgis-blog/products/arcgis-online/mapping/introducing-review-map-confidently-share-scalable-maps","Introducing Review Map: confidently share scalable maps","esri.com","G",""],[7,"https://www.esri.com/arcgis-blog/products/developers/geoai/try-out-the-esri-developer-ask-ai-beta-today","Try out the Esri Developer Ask AI beta today","esri.com","D","a"],[8,"https://www.esri.com/arcgis-blog/products/survey123/announcements/whats-new-in-arcgis-survey123-july-2026","What's new in ArcGIS Survey123 July 2026","esri.com","C",""],[8,"https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/announcements/new-content-to-explore-in-living-atlas-for-uc-2026","New content to explore in Living Atlas for UC 2026","esri.com","F",""],[8,"https://www.esri.com/arcgis-blog/products/experience-builder/announcements/whats-new-in-arcgis-experience-builder-june-2026","What's new in ArcGIS Experience Builder June 2026","esri.com","B",""],[8,"https://www.esri.com/arcgis-blog/products/experience-builder/announcements/resources-for-migrating-from-arcgis-web-appbuilder-to-experience-builder","Resources for migrating from ArcGIS Web AppBuilder to Experience Builder","esri.com","B","r"],[8,"https://www.esri.com/arcgis-blog/products/arcgis/announcements/simplifying-arcgis-over-the-years","Simplifying ArcGIS over the years","esri.com","G",""],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/building-critical-systems-lens/introduction.html","Building critical systems lens: Introduction","architecture.arcgis.com","A",""],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/building-critical-systems-lens/arcgis-feature-data-store.html","Building critical systems lens: ArcGIS feature data store","architecture.arcgis.com","A",""],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/building-critical-systems-lens/backup-and-disaster-recovery.html","Building critical systems lens: Backup and disaster recovery","architecture.arcgis.com","A",""],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/building-critical-systems-lens/best-practices-checklist.html","Building critical systems lens: Best practices checklist","architecture.arcgis.com","A",""],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/ai-lens/introduction.html","AI lens: Introduction","architecture.arcgis.com","D","a"],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/ai-lens/ai-concepts-and-vocabulary.html","AI lens: AI concepts and vocabulary","architecture.arcgis.com","D","a"],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/ai-lens/geospatial-ai.html","AI lens: Geospatial AI","architecture.arcgis.com","D","a"],[8,"https://architecture.arcgis.com/en/industry-and-tech-patterns/ai-lens/architecture-pillars.html","AI lens: Architecture pillars","architecture.arcgis.com","D","a"],[8,"https://www.esri.com/arcgis-blog/products/arcgis-storymaps/constituent-engagement/whats-new-in-arcgis-storymaps-august-2026","What's new in ArcGIS StoryMaps August 2026","esri.com","B",""],[8,"https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/overture-maps-data-as-parquet-feature-layers-early-access","Overture Maps data as Parquet feature layers (early access)","esri.com","F",""],[8,"https://www.esri.com/arcgis-blog/products/arcgisrealitystudio/3d-gis/meshes-vs-gaussian-splats-which-reality-representation-should-you-choose","Meshes vs. Gaussian splats: which reality representation should you choose?","esri.com","E",""],[9,"https://www.esri.com/arcgis-blog/products/story-maps/constituent-engagement/whats-new-in-arcgis-storymaps-september-2026","What's new in ArcGIS StoryMaps September 2026","esri.com","B",""],[9,"https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/announcements/your-metadata-moment-of-zen-september-2026","Your metadata moment of zen (September 2026)","esri.com","F",""],[9,"https://www.esri.com/arcgis-blog/products/arcgis-knowledge/analytics/real-world-stories-that-show-whats-possible-with-knowledge-graphs","Real-world stories that show what's possible with knowledge graphs","esri.com","G",""],[9,"https://www.esri.com/arcgis-blog/products/arcgis-storymaps/constituent-engagement/generate-a-theme-with-the-arcgis-storymaps-assistant","Generate a theme with the ArcGIS StoryMaps assistant","esri.com","D","a"],[9,"https://www.esri.com/arcgis-blog/products/experience-builder/geoai/building-custom-experience-builder-widgets-with-an-agent-skill","Building custom Experience Builder widgets with an agent skill","esri.com","D","a"],[9,"https://www.esri.com/arcgis-blog/products/arcgis-velocity/real-time/the-arcgis-velocity-migration-tool","The ArcGIS Velocity migration tool","esri.com","C","r"],[9,"https://www.esri.com/arcgis-blog/products/arcgis-pro/geoai/including-embeddings-in-your-spatial-analysis-workflows","Including embeddings in your spatial analysis workflows","esri.com","D","a"],[9,"https://www.esri.com/arcgis-blog/products/arcgis/announcements/building-reliable-arcgis-systems","Building reliable ArcGIS systems","esri.com","A",""],[9,"https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/demographic-map-layers-retiring-december-2026","Demographic map layers retiring December 2026","esri.com","F","r"],[9,"https://www.esri.com/arcgis-blog/products/arcgis/imagery/get-reality-mapping-results-faster-with-rapid-quality-processing","Get reality mapping results faster with rapid quality processing","esri.com","E",""],[9,"https://www.esri.com/arcgis-blog/products/api-python/announcements/whats-new-in-arcgis-api-for-python-v2-4-4","What's new in ArcGIS API for Python v2.4.4","esri.com","D",""],[10,"https://www.esri.com/arcgis-blog/products/platform/announcements/whats-new-with-the-arcgis-geocoding-service-explore-september-2026-updates","What's new with the ArcGIS geocoding service: explore September 2026 updates","esri.com","F",""],[10,"https://www.esri.com/arcgis-blog/products/arcgis-solutions/announcements/whats-new-in-arcgis-solutions-september-2026-release","What's new in ArcGIS Solutions September 2026 release","esri.com","B",""],[10,"https://www.esri.com/arcgis-blog/products/arcgis-hub/announcements/arcgis-hub-product-roadmap-2026-2027","ArcGIS Hub product roadmap 2026–2027","esri.com","B",""],[10,"https://www.esri.com/arcgis-blog/products/arcgis-online/imagery/jrc-global-surface-water-ready-to-use-imagery-layers-for-analysis","JRC Global Surface Water: ready-to-use imagery layers for analysis","esri.com","E",""],[10,"https://support.esri.com/en-us/knowledge-base/arcgis-online-november-2026-update-material-changes-dep-000044052","ArcGIS Online November 2026 update: material changes and deprecations","support.esri.com","G","r"],[11,"https://www.esri.com/arcgis-blog/products/arcgis-hub/uncategorized/arcgis-hub-sites-designing-for-accessibility","ArcGIS Hub sites designing for accessibility","esri.com","B",""],[11,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/announcements/arcgis-enterprise-migration-fundamentals","ArcGIS Enterprise migration fundamentals","esri.com","A","r"],[11,"https://www.esri.com/arcgis-blog/products/trust-arcgis/administration/brotli-vulnerabilities-broccoli2shell","Brotli vulnerabilities (Broccoli2Shell)","esri.com","A",""],[11,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/data-management/the-science-of-where-in-the-modern-data-stack-four-ways-to-integrate-arcgis-and-snowflake","The science of where in the modern data stack: four ways to integrate ArcGIS and Snowflake","esri.com","F",""],[11,"https://www.esri.com/arcgis-blog/products/maps-sdk/3d-gis/build-apps-that-go-anywhere","Build apps that go anywhere","esri.com","D",""],[11,"https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/announcements/new-lidar-derived-elevation-data-in-world-elevation-layers-october-2026","New lidar-derived elevation data in World Elevation layers (October 2026)","esri.com","E",""],[11,"https://www.esri.se/arcgis-bloggen/nyheter-fme-2026-3/","Nyheter i FME 2026.3","esri.se","F",""],[11,"https://www.esri.com/arcgis-blog/products/experience-builder/announcements/whats-new-in-arcgis-experience-builder-november-2026","What's new in ArcGIS Experience Builder November 2026","esri.com","B",""],[11,"https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/semantic-search","Semantic search","esri.com","D","a"],[11,"https://doc.esri.com/en/arcgis-online/latest/reference/whats-new.html","What's new (ArcGIS Online-dokumentation)","doc.esri.com","G",""],[11,"https://www.esri.com/arcgis-blog/products/field-maps/field-mobility/arcgis-workforce-is-retired","ArcGIS Workforce is retired","esri.com","C","r"],[11,"https://www.esri.com/arcgis-blog/products/arcgis-reality-server/imagery/arcgis-reality-server-is-now-available","ArcGIS Reality Server is now available","esri.com","E",""],[11,"https://www.esri.com/arcgis-blog/products/arcgis-enterprise/announcements/deploy-arcgis-solutions-content-in-a-disconnected-enterprise-environment","Deploy ArcGIS Solutions content in a disconnected enterprise environment","esri.com","A",""],[11,"https://www.esri.com/arcgis-blog/products/developers/developers/improving-ai-assisted-workflows-with-the-arcgis-agentic-developer-toolkit","Improving AI-assisted workflows with the ArcGIS agentic developer toolkit","esri.com","D","a"],[12,"https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/mapping/wet-bulb-globe-temperature-layer-available-in-living-atlas","Wet Bulb Globe Temperature layer available in Living Atlas","esri.com","F",""],[12,"https://www.esri.com/arcgis-blog/products/field-mobility/field-mobility/share-location-beyond-cellular-coverage-with-arcgis-field-maps","Share location beyond cellular coverage with ArcGIS Field Maps","esri.com","C",""],[12,"https://www.esri.com/arcgis-blog/products/arcgis-online/analytics/build-and-automate-raster-workflows-with-modelbuilder-in-arcgis-online","Build and automate raster workflows with ModelBuilder in ArcGIS Online","esri.com","G",""]];
+const BC=["#3fbcee","#0079c1","#f5b400","#e3306b"],BN=["under 200 ord","200–349","350–499","500 eller fler"],band=w=>w<200?0:w<350?1:w<500?2:3;
+const TH={A:["Arkitektur, drift och säkerhet","#0079c1"],B:["Appar och berättande","#e3306b"],F:["Data och integration","#3fbcee"],G:["Kartor och analys","#2fa84f"],D:["AI och utvecklarstöd","#7a5ae0"],C:["Fält och realtid","#f26b3a"],E:["Bilddata och 3D","#f5b400"]};
+const MON=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+const MONL=["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const nf=n=>n.toLocaleString("sv-SE");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,HOVER=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const posts=P.map(([w,l],i)=>({i,w,l,b:band(w)}));
+function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+function clip(poly,a,b,c){const o=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];const fp=a*p[0]+b*p[1]-c,fq=a*q[0]+b*q[1]-c;if(fp<=0)o.push(p);if((fp<0&&fq>0)||(fp>0&&fq<0)){const t=fp/(fp-fq);o.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}}return o}
+function vor(pts,x0,y0,x1,y1){return pts.map((p,i)=>{let g=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];for(let j=0;j<pts.length&&g.length;j++){if(j===i)continue;const q=pts[j],a=q[0]-p[0],b=q[1]-p[1];if(!a&&!b)continue;g=clip(g,a,b,(q[0]*q[0]-p[0]*p[0]+q[1]*q[1]-p[1]*p[1])/2)}return g})}
+function cen(g){let A=0,x=0,y=0;for(let i=0;i<g.length;i++){const [a,b]=g[i],[c,d]=g[(i+1)%g.length],f=a*d-c*b;A+=f;x+=(a+c)*f;y+=(b+d)*f}return A?[x/(3*A),y/(3*A)]:g[0]}
+const pth=g=>g.length?"M"+g.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")+"Z":"";
+const svg=(W,H,label,body)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${body}</svg>`;
+const FIG={};
+function reg(id,fn){const el=document.getElementById(id);if(!el)return;let lw=-1,lh=-1,q=0;const run=()=>{q=0;const W=el.clientWidth,H=el.clientHeight;if(!W)return;try{fn(el,W,H)}catch(e){console.error(id,e)}lw=el.clientWidth;lh=el.clientHeight};FIG[id]=run;new ResizeObserver(()=>{if(q||(el.clientWidth===lw&&el.clientHeight===lh))return;q=requestAnimationFrame(run)}).observe(el)}
+
+/* hover labels on a computer only; on a phone a tap turns the card */
+const tip=$("#tip");
+if(HOVER)document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){if(!tip.hidden)tip.hidden=true;return}tip.textContent=t.dataset.tip;tip.hidden=false;const x=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14),y=Math.max(8,e.clientY-tip.offsetHeight-14);tip.style.transform=`translate(${Math.max(8,x)}px,${y}px)`},{passive:true});
+$$(".bleg").forEach(l=>l.innerHTML=BN.map((n,i)=>`<span><i style="background:${BC[i]}"></i>${n}</span>`).join(""));
+const thCount=Object.keys(TH).map(k=>({k,v:SRC.filter(s=>s[4]===k).length})).sort((a,b)=>b.v-a.v);
+
+/* cover mosaic: one parcel per post, coloured by length */
+reg("f-cover",(el,W,H)=>{const r=rnd(11);const S=SRC.map(()=>[W*.1+r()*W*.8,H*.12+r()*H*.76]);const n0=S.length;for(let k=0;k<26;k++)S.push([r()*W,r()*H]);
+for(let it=0;it<2;it++){const cs=vor(S,0,0,W,H);for(let k=n0;k<S.length;k++)if(cs[k].length)S[k]=cen(cs[k])}
+const cs=vor(S,0,0,W,H);const cx=W*.5,cy=H*.5,rx=W*.455,ry=H*.445;
+const blob=s=>{let d="";for(let a=0;a<90;a++){const t=a/90*Math.PI*2,k=s*(1+.05*Math.sin(3*t+1)+.035*Math.cos(5*t));d+=(a?"L":"M")+(cx+Math.cos(t)*rx*k).toFixed(1)+","+(cy+Math.sin(t)*ry*k).toFixed(1)}return d+"Z"};
+let rings="";for(let j=1;j<=4;j++)rings+=`<path d="${blob(1+j*.07)}" fill="none" stroke="#3fbcee" stroke-opacity="${(.2-j*.035).toFixed(2)}" stroke-width="1.2"/>`;
+const pcs=cs.map((c,k)=>{if(k<n0){const s=SRC[k];return `<path class="pc pp" style="--d:${k*6}ms" data-k="${k}" d="${pth(c)}" fill="${TH[s[4]][1]}" data-tip="${esc(s[2])}"/>`}return `<path d="${pth(c)}" fill="#14334f"/>`}).join("");
+el.innerHTML=svg(W,H,"Mosaik av 126 kartbitar, en per källa, färgade efter tema",`<defs><clipPath id="cb"><path d="${blob(1)}"/></clipPath></defs>${rings}<g clip-path="url(#cb)" stroke="#0a2036" stroke-width="2.2" stroke-linejoin="round">${pcs}</g><path d="${blob(1)}" fill="none" stroke="#eef6fc" stroke-opacity=".5" stroke-width="1.4"/>`)});
+
+function squarify(items,x,y,w,h){const out=[],tot=items.reduce((s,i)=>s+i.v,0),sc=w*h/tot;let rest=items.map(i=>({...i,a:i.v*sc}));const worst=(row,s)=>{const sum=row.reduce((t,r)=>t+r.a,0),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(s*s*mx/(sum*sum),sum*sum/(s*s*mn))};while(rest.length){const sh=Math.min(w,h);let row=[rest[0]],best=worst(row,sh),k=1;while(k<rest.length){const nr=row.concat(rest[k]),wv=worst(nr,sh);if(wv<=best){row=nr;best=wv;k++}else break}const s=row.reduce((t,r)=>t+r.a,0);if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const rh=r.a/cw;out.push({...r,x,y:cy,w:cw,h:rh});cy+=rh});x+=cw;w-=cw}else{const ch=s/w;let cx=x;row.forEach(r=>{const rw=r.a/ch;out.push({...r,x:cx,y,w:rw,h:ch});cx+=rw});y+=ch;h-=ch}rest=rest.slice(row.length)}return out}
+/* volume: the 40 posts as parcels, each sized by its words */
+reg("f-vol",(el,W,H)=>{const items=posts.map(p=>({v:p.w,p})).sort((a,b)=>b.v-a.v);const Q=squarify(items,0,0,W,H);el.innerHTML=svg(W,H,"De 40 inläggen som kartbitar, stora efter antal ord",`<g stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round">${Q.map((q,k)=>`<rect class="pp" style="--d:${k*16}ms" x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" width="${q.w.toFixed(1)}" height="${q.h.toFixed(1)}" rx="3" fill="${BC[q.p.b]}" data-tip="${esc(nf(q.p.w)+" ord")}"/>`).join("")}</g>${Q.filter(q=>q.w>44&&q.h>24).map(q=>`<text x="${(q.x+6).toFixed(1)}" y="${(q.y+18).toFixed(1)}" style="fill:#fff;font-size:12.5px;font-weight:800;stroke:rgba(10,32,54,.45)">${q.p.w}</text>`).join("")}`)});
+/* waveform */
+reg("f-wave",(el,W,H)=>{const l=2,r=2,t=28,b=26,iw=W-l-r,ih=H-t-b,cy=t+ih/2,n=posts.length,bw=iw/n,A=ih/2/800;const mx=posts.reduce((a,p)=>p.w>a.w?p:a),mn=posts.reduce((a,p)=>p.w<a.w?p:a);let s="",hit="",mo="";
+posts.forEach((p,i)=>{const x=l+i*bw+bw*.17,w=bw*.66,h=Math.max(2,p.w*A);const c=p===mx?"#e3306b":p===mn?"#f5b400":"#3fbcee";s+=`<rect class="gr" style="--d:${i*14}ms" x="${x.toFixed(1)}" y="${(cy-h).toFixed(1)}" width="${w.toFixed(1)}" height="${(2*h).toFixed(1)}" rx="${Math.min(2.5,w/3).toFixed(1)}" fill="${c}"${p===mx||p===mn?"":' fill-opacity=".8"'}/>`;hit+=`<rect x="${(l+i*bw).toFixed(1)}" y="${t}" width="${bw.toFixed(1)}" height="${ih}" fill="transparent" data-tip="${esc(nf(p.w)+" ord")}"/>`});
+const med=293*A,xi=p=>l+p.i*bw+bw/2,anc=x=>x<80?"start":x>W-80?"end":"middle";
+el.innerHTML=svg(W,H,"Vågform av årets 40 inlägg, höjd efter antal ord",`<line x1="${l}" x2="${l+iw}" y1="${cy-med}" y2="${cy-med}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 5"/><line x1="${l}" x2="${l+iw}" y1="${cy+med}" y2="${cy+med}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 5"/>${s}<text class="lb" x="${l+2}" y="${cy-med-7}">mittvärde 293</text><text class="lbb" x="${xi(mx)}" y="${t-10}" text-anchor="${anc(xi(mx))}">798 ord</text><text class="lb" x="${xi(mn)}" y="${H-6}" text-anchor="${anc(xi(mn))}">99 ord</text>${mo}${hit}`)});
+
+/* scatter words x links */
+reg("f-sc",(el,W,H)=>{const l=30,r=10,t=22,b=38,iw=W-l-r,ih=H-t-b;const X=v=>l+v/850*iw,Y=v=>t+ih-v/20*ih;let g="";[0,400,800].forEach(v=>{g+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${t+ih}"/><text class="ax" x="${X(v)}" y="${t+ih+16}" text-anchor="middle">${v}</text>`});[0,10,20].forEach(v=>{g+=`<line class="gl" x1="${l}" x2="${l+iw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+const top=posts.reduce((a,p)=>p.l>a.l?p:a);const dots=posts.slice().sort((a,b)=>a.l-b.l).map((p,k)=>`<circle class="ob pp" style="--d:${k*16}ms" cx="${X(p.w).toFixed(1)}" cy="${Y(p.l).toFixed(1)}" r="${p===top?8:6}" fill="${p===top?"#e3306b":"#0079c1"}" fill-opacity="${p===top?1:.8}" data-tip="${esc(p.w+" ord, "+p.l+" länkar")}"/>`).join("");const lx=X(top.w),ly=Y(top.l);
+el.innerHTML=svg(W,H,"Punktdiagram över ord och länkar per inlägg",`${g}<text class="ax" x="${l}" y="${t-8}">länkar</text><text class="ax" x="${l+iw}" y="${H-3}" text-anchor="end">ord i inlägget</text>${dots}<text class="lbb" x="${lx-14}" y="${ly+5}" text-anchor="end">19 länkar</text>`)});
+
+/* treemap of sources */
+const mctx=document.createElement("canvas").getContext("2d");
+/* releases: What's new posts in the link list by product and month; rings mark a new version without its own post in the list */
+const REL=[["ArcGIS Online","G",[2,6,11]],["ArcGIS Pro","G",[5],[11]],["ArcGIS Enterprise","A",[5],[11]],["StoryMaps","B",[2,3,5,8,9]],["Experience Builder","B",[2,6,11]],["Field Maps","C",[2]],["Survey123","C",[7]],["Microsoft 365","B",[4]],["Solutions","B",[9]],["Reality mapping","E",[5]],["Drone2Map","E",[5]],["Geokodning","F",[1,9]],["API for Python","D",[9]],["Monitor","A",[5]]];
+const MN=["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
+reg("f-rel",(el,W,H)=>{const n=REL.length,fs=Math.max(9.5,Math.min(12.5,H/(n+2.6)*.68)),lw=Math.max(...REL.map(r=>tw(r[0],fs)))+6,hh=fs*1.5,hb=fs*1.7,rh=(H-hh-hb)/n,cw=(W-lw)/12,rr=Math.max(2.6,Math.min(cw,rh)*.32),tot=Array(12).fill(0);REL.forEach(r=>r[2].forEach(m=>tot[m-1]++));const mx=Math.max(...tot),X=m=>lw+(m-.5)*cw,Y=i=>hh+(i+.5)*rh;let s="";
+tot.forEach((t,m)=>{if(t===mx)s+=`<rect x="${(lw+m*cw+1).toFixed(1)}" y="1" width="${(cw-2).toFixed(1)}" height="${(H-2).toFixed(1)}" rx="5" fill="var(--acc)" fill-opacity=".12"/>`});
+"JFMAMJJASOND".split("").forEach((c,m)=>{s+=`<text x="${X(m+1).toFixed(1)}" y="${(hh*.72).toFixed(1)}" text-anchor="middle" font-size="${(fs*.92).toFixed(1)}" font-weight="700" fill="var(--mut)">${c}</text>`;if(tot[m])s+=`<text x="${X(m+1).toFixed(1)}" y="${(H-hb*.28).toFixed(1)}" text-anchor="middle" font-size="${(fs*(tot[m]===mx?1.08:.95)).toFixed(1)}" font-weight="800" fill="${tot[m]===mx?"var(--acc)":"var(--ink)"}">${tot[m]}</text>`});
+REL.forEach((r,i)=>{const y=Y(i),c=TH[r[1]][1];s+=`<line x1="${lw}" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--rl)" stroke-width="1"/><text x="0" y="${(y+fs*.36).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="700" fill="var(--ink)">${esc(r[0])}</text>`;
+r[2].forEach(m=>{s+=`<circle class="pp" style="--d:${(m-1)*45+i*8}ms" cx="${X(m).toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${c}" data-tip="${esc(r[0]+", What's new "+MN[m-1])}"/>`});
+(r[3]||[]).forEach(m=>{s+=`<circle class="pp" style="--d:${(m-1)*45+i*8}ms" cx="${X(m).toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr-.9).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.8" data-tip="${esc(r[0]+", ny version i "+MN[m-1])}"/>`})});
+el.innerHTML=svg(W,H,"What's new-genomgångar i länklistan per produkt och månad",s)});
+const PR=[["ArcGIS Online",/arcgis[- ]online/i],["ArcGIS Enterprise",/arcgis[- ]enterprise|enterprise[- ]12/i],["ArcGIS Pro",/arcgis[- ]pro\b|arcgis-pro\//i],["StoryMaps",/storymaps|story[- ]?maps?\b/i],["Experience Builder",/experience[- ]builder/i],["Field Maps",/field[- ]maps/i]].map(([n,re])=>[n,SRC.filter(s=>re.test(s[2]+" "+s[1])).length]).sort((a,b)=>b[1]-a[1]);
+$("#f-top").innerHTML=PR.map(([n,v],k)=>`<li style="--d:${k*90}ms"><span class="n">${k+1}</span><span class="nm">${esc(n)}</span><span class="v">${v}</span><span class="br"><i style="--w:${(v/PR[0][1]*100).toFixed(1)}%"></i></span></li>`).join("");
+/* ArcGIS Pro on its half-year track, with 3.8 lit up */
+reg("f-pro",(el,W,H)=>{const V=[["3.6","nov 2025",0],["3.7","maj 2026",0],["3.8","19 nov 2026",1],["3.9*","maj 2027*",2]],fs=Math.max(16,Math.min(26,W/12,H/4.2)),pad=Math.max(30,fs*1.5),y=H*.5+fs*.35,X=i=>pad+(W-2*pad)*i/(V.length-1);
+let s=`<path d="M${X(0)} ${y}H${X(2)}" stroke="var(--ink)" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path class="gx" d="M${X(0)} ${y}H${X(2)}" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><path d="M${X(2)} ${y}H${X(3)}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+V.forEach(([v,d,k],i)=>{const x=X(i),hi=k===1,fut=k===2;if(hi)s+=`<circle class="prp" cx="${x}" cy="${y}" r="16" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+s+=`<circle class="pp" style="--d:${i*140}ms" cx="${x}" cy="${y}" r="${hi?10:7}" fill="${hi?"var(--acc)":fut?"var(--bg)":"var(--ink)"}" stroke="${fut?"var(--mut)":"none"}" stroke-width="2" stroke-dasharray="${fut?"3 3":"none"}"/>`;
+s+=`<text x="${x}" y="${(y-(hi?24:18)).toFixed(1)}" text-anchor="middle" font-size="${(hi?fs*1.3:fs).toFixed(1)}" font-weight="900" fill="${hi?"var(--acc)":fut?"var(--mut)":"var(--ink)"}">${v}</text><text x="${x}" y="${(y+30).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mut)">${d}</text>`});
+el.innerHTML=svg(W,H,"ArcGIS Pro-versioner: 3.6 i november 2025, 3.7 i maj 2026, 3.8 den 19 november 2026 och 3.9 väntad i maj 2027",s)});
+function tw(s,fs){mctx.font=`700 ${fs}px Figtree, system-ui, sans-serif`;return mctx.measureText(s).width+4}
+function wrap(s,maxW,fs){const out=[];let line="";s.split(" ").forEach(w=>{const t=line?line+" "+w:w;if(!line||tw(t,fs)<=maxW)line=t;else{out.push(line);line=w}});if(line)out.push(line);return out}
+reg("f-tree",(el,W,H)=>{const R=squarify(thCount,0,0,W,H),r=rnd(5);let s="",lab="";R.forEach(q=>{const items=SRC.filter(x=>x[4]===q.k);let pts=items.map(()=>[q.x+2+r()*(q.w-4),q.y+2+r()*(q.h-4)]);for(let it=0;it<3;it++){const cs=vor(pts,q.x,q.y,q.x+q.w,q.y+q.h);pts=cs.map((c,j)=>c.length?cen(c):pts[j])}vor(pts,q.x,q.y,q.x+q.w,q.y+q.h).forEach((c,j)=>{s+=`<path class="pp" style="--d:${Math.round(r()*420)}ms" d="${pth(c)}" fill="${TH[q.k][1]}" fill-opacity="${(.58+r()*.42).toFixed(2)}" data-tip="${esc(items[j][2])}"/>`});const nm=TH[q.k][0];if(q.w>40&&q.h>30)lab+=`<text class="tn" x="${q.x+8}" y="${q.y+25}">${q.v}</text>`;const maxW=q.w-16;let fs=13,lines=wrap(nm,maxW,fs);if(lines.some(l=>tw(l,fs)>maxW)){fs=11.5;lines=wrap(nm,maxW,fs)}if(!lines.some(l=>tw(l,fs)>maxW)&&q.h>=36+lines.length*(fs+3)+6)lab+=`<text class="tl" style="font-size:${fs}px" x="${q.x+8}" y="${q.y+43}">${lines.map((l,n)=>`<tspan x="${q.x+8}" dy="${n?fs+3:0}">${esc(l)}</tspan>`).join("")}</text>`});
+el.innerHTML=svg(W,H,"Trädkarta där varje källa är en kartbit, grupperad efter tema",`<g stroke="#0a2036" stroke-width="2" stroke-linejoin="round">${s}</g><g pointer-events="none">${lab}</g>`)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{FIG["f-tree"]&&FIG["f-tree"]()});
+
+/* farewells */
+const BYE=[["Web AppBuilder i ArcGIS Online","Experience Builder",[["feb 2026","slutdatumet flyttas"],["Q2 2027","appar slutar fungera"]]],["GeoEvent Server","ArcGIS Velocity",[["apr 2026","utfasning meddelas"],["maj 2027*","12.3 blir sista versionen"],["nov 2027*","borta i 12.4"],["maj 2031*","pensioneras"]]],["ArcGIS Workforce","uppgifter i Field Maps",[["nov 2026","pensionerad i ArcGIS Online"],["okt 2027","appen lämnar appbutikerna"]]],["Äldre demografiska kartlager","Business Analyst och GeoEnrichment",[["31 dec 2026","pensioneras"]]]];
+$("#f-bye").innerHTML=BYE.map(b=>`<div><h3>${esc(b[0])} <span>→ ${esc(b[1])}</span></h3><ul>${b[2].map(e=>`<li><b>${esc(e[0])}</b>: ${esc(e[1])}</li>`).join("")}</ul></div>`).join("");
+
+/* realtime flow */
+reg("f-rt",(el,W,H)=>{const r=rnd(3),n=10,src=[];for(let i=0;i<n;i++)src.push([W*.05+r()*W*.18,H*.1+(i+.5)/n*H*.8+(r()-.5)*10]);const ge=[W*.74,H*.25],ve=[W*.74,H*.66];let s="";src.forEach(p=>{const c=b=>`M${p[0].toFixed(1)},${p[1].toFixed(1)}C${(p[0]+W*.28).toFixed(1)},${p[1].toFixed(1)} ${(b[0]-W*.22).toFixed(1)},${b[1].toFixed(1)} ${b[0]-28},${b[1]}`;s+=`<path d="${c(ge)}" fill="none" stroke="#f26b3a" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="3 6"/><path d="${c(ve)}" fill="none" stroke="#3fbcee" stroke-opacity=".9" stroke-width="2.2"/>`});
+const R=Math.min(30,H*.1);s+=src.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#eef6fc"/>`).join("");
+el.innerHTML=svg(W,H,"Schematisk flödeskarta där realtidsflöden går från GeoEvent Server till Velocity",`${s}<circle cx="${ge[0]}" cy="${ge[1]}" r="${R*.85}" fill="none" stroke="#f26b3a" stroke-width="3" stroke-dasharray="6 6"/><g style="transform-origin:${ve[0]}px ${ve[1]}px;transform:scale(calc(1 + var(--pulse,0)*.12))"><circle cx="${ve[0]}" cy="${ve[1]}" r="${R}" fill="#3fbcee"/></g><text class="lbb" x="${ge[0]}" y="${ge[1]+R+18}" text-anchor="middle">GeoEvent</text><text class="lbb" x="${ve[0]}" y="${ve[1]+R+20}" text-anchor="middle">Velocity</text>`)});
+
+/* field coverage */
+reg("f-falt",(el,W,H)=>{const s=Math.max(11,Math.min(17,W/26)),hw=Math.sqrt(3)*s,TW=[[W*.18,H*.36],[W*.36,H*.74],[W*.12,H*.88]],R=Math.min(W,H)*.36;let g="";const hex=(cx,cy)=>{let d="";for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);d+=(k?"L":"M")+(cx+s*.94*Math.cos(a)).toFixed(1)+","+(cy+s*.94*Math.sin(a)).toFixed(1)}return d+"Z"};
+for(let row=0,y=s;y<H+s;row++,y+=s*1.5){for(let x=(row%2?hw/2:0);x<W+hw;x+=hw){const dmin=Math.min(...TW.map(t=>Math.hypot(t[0]-x,t[1]-y)));if(dmin<R){g+=`<path d="${hex(x,y)}" fill="#3fbcee" fill-opacity="${(.75-dmin/R*.55).toFixed(2)}"/>`}else g+=`<path d="${hex(x,y)}" fill="none" class="gl"/>`}}
+const wk=[W*.72,H*.64],sat=[W*.86,H*.12],mid=[(wk[0]+sat[0])/2-W*.14,(wk[1]+sat[1])/2];
+const tws=TW.map(t=>`<g style="stroke:var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M${t[0]},${t[1]-10}V${t[1]+10}M${t[0]-6},${t[1]+10}H${t[0]+6}"/><path d="M${t[0]-7},${t[1]-17}a9,9 0 0 0 0,12M${t[0]+7},${t[1]-17}a9,9 0 0 1 0,12"/></g>`).join("");
+el.innerHTML=svg(W,H,"Illustration: en fältarbetare utanför mobilnätet skickar sin position via satellit",`<defs><linearGradient id="ffg" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ffm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ffg)"/></mask></defs><g mask="url(#ffm)">${g}</g>${tws}<path d="M${wk[0]},${wk[1]}Q${mid[0]},${mid[1]} ${sat[0]},${sat[1]}" fill="none" stroke="#e3306b" stroke-width="2.4" stroke-dasharray="6 6"/><g transform="translate(${sat[0]},${sat[1]}) rotate(-25)"><rect x="-20" y="-5" width="13" height="10" fill="#0079c1"/><rect x="7" y="-5" width="13" height="10" fill="#0079c1"/><rect x="-6" y="-8" width="12" height="16" rx="2" style="fill:var(--ink)"/></g><circle cx="${wk[0]}" cy="${wk[1]}" r="16" fill="none" stroke="#e3306b" stroke-width="2"/><circle cx="${wk[0]}" cy="${wk[1]}" r="7" fill="#e3306b"/><text class="lbb" x="${wk[0]}" y="${wk[1]+34}" text-anchor="middle">utan mobilnät</text>`)});
+
+/* iso stack */
+reg("f-3d",(el,W,H)=>{const a=Math.max(62,Math.min(110,(W-180)/2,(H-30)/3.2)),b=a*.5,cx=a+6,gap=Math.max(16,Math.min(52,(H-2*b-16)/4.2)),r=rnd(9);const M=(u,v,cy,dz=0)=>[cx+(u-v)*a,cy+(u+v-1)*b-dz];const Pp=pts=>"M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")+"Z";const L=["Sanna ortofoton","Ytmodell (DSM)","Punktmoln","3D-mesh","Gaussian splats"];let s=`<defs>${["#f5b400","#3fbcee","#e3306b"].map((c,i)=>`<radialGradient id="gs${i}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}</defs>`;
+L.forEach((name,i)=>{const cy=H-8-b-i*gap;s+=`<path d="${Pp([M(0,0,cy),M(1,0,cy),M(1,1,cy),M(0,1,cy)])}" fill="#12324d" stroke="#eef6fc" stroke-opacity=".35"/>`;
+if(i===0){const C=["#2fa84f","#7cc36a","#c9b458","#8a9a5b","#d8d2b0","#5f8f4a"];for(let u=0;u<6;u++)for(let v=0;v<6;v++)s+=`<path d="${Pp([M(u/6,v/6,cy),M((u+1)/6,v/6,cy),M((u+1)/6,(v+1)/6,cy),M(u/6,(v+1)/6,cy)])}" fill="${C[Math.floor(r()*6)]}" stroke="#12324d" stroke-width=".8"/>`}
+if(i===1){for(let k=1;k<=5;k++){const pts=[];for(let q=0;q<40;q++){const t=q/40*Math.PI*2,rr=k*.085*(1+.15*Math.sin(3*t));pts.push(M(.5+rr*Math.cos(t),.5+rr*Math.sin(t),cy))}s+=`<path d="${Pp(pts)}" fill="none" stroke="#f5b400" stroke-opacity="${(1-k*.12).toFixed(2)}" stroke-width="1.3"/>`}}
+if(i===2){for(let k=0;k<110;k++){const u=r(),v=r(),h=Math.exp(-((u-.5)**2+(v-.5)**2)*8);const p=M(u,v,cy,h*14);s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6" fill="${h>.6?"#f5b400":"#3fbcee"}"/>`}}
+if(i===3){const N=6,hz=(u,v)=>Math.exp(-((u-.45)**2+(v-.55)**2)*7)*16;for(let u=0;u<=N;u++){const p1=[],p2=[];for(let v=0;v<=N;v++){p1.push(M(u/N,v/N,cy,hz(u/N,v/N)));p2.push(M(v/N,u/N,cy,hz(v/N,u/N)))}s+=`<path d="M${p1.map(p=>p.map(z=>z.toFixed(1)).join(",")).join("L")}" fill="none" stroke="#3fbcee" stroke-width="1"/><path d="M${p2.map(p=>p.map(z=>z.toFixed(1)).join(",")).join("L")}" fill="none" stroke="#3fbcee" stroke-width="1"/>`}}
+if(i===4){for(let k=0;k<22;k++){const u=.12+r()*.76,v=.12+r()*.76,p=M(u,v,cy,5+r()*9),rx=7+r()*12;s+=`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*.55).toFixed(1)}" fill="url(#gs${k%3})"/>`}}
+const ex=cx+a,lx=ex+14;s+=`<line x1="${ex-4}" y1="${cy}" x2="${lx-5}" y2="${cy}" stroke="#eef6fc" stroke-opacity=".5"/><text class="lb" x="${lx}" y="${cy+5}">${name}</text>`});
+el.innerHTML=svg(W,H,"Fem staplade kartlager: sanna ortofoton, ytmodell, punktmoln, 3D-mesh och Gaussian splats",s)});
+
+/* embedding illustration */
+const EMB=[["grönstråk",.70,.34,0],["vandringsleder",.80,.20,0],["gång- och cykelvägar",.58,.08,0],["trottoarer",.78,.44,0],["dagvattenbrunnar",.16,.60,1],["skyfallsytor",.26,.72,1],["vattenledningar",.10,.84,1],["fastighetsgränser",.12,.20,2],["byggnader i 3D",.22,.10,2],["detaljplaner",.10,.34,2],["busshållplatser",.56,.62,3],["parkeringshus",.64,.76,3],["tågstationer",.48,.86,3]];
+reg("f-ai",(el,W,H)=>{const X=u=>12+u*(W-24),Y=v=>12+v*(H-24),q=[.66,.27],C=["#2fa84f","#3fbcee","#7a5ae0","#f26b3a"];let s="";[[.70,.28],[.18,.72],[.16,.22],[.56,.74]].forEach((c,i)=>{s+=`<ellipse cx="${X(c[0])}" cy="${Y(c[1])}" rx="${W*.17}" ry="${H*.17}" fill="${C[i]}" fill-opacity=".13"/>`});
+const near=EMB.map(e=>[e,Math.hypot(e[1]-q[0],e[2]-q[1])]).sort((a,b)=>a[1]-b[1]).slice(0,3);near.forEach(([e])=>{s+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(e[1])}" y2="${Y(e[2])}" stroke="#7a5ae0" stroke-width="2"/>`});
+[1,2].forEach(k=>{s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${k*22}" fill="none" stroke="#7a5ae0" stroke-opacity="${.5/k}" stroke-dasharray="3 5"/>`});
+EMB.forEach(e=>{s+=`<circle cx="${X(e[1])}" cy="${Y(e[2])}" r="5.5" fill="${C[e[3]]}" class="ob" data-tip="${esc(e[0])}"/>`});
+const qx=X(q[0]),qy=Y(q[1]);s+=`<path d="M${qx},${qy-11}L${qx+3.2},${qy-3.4}L${qx+11},${qy-3.4}L${qx+4.8},${qy+1.6}L${qx+7},${qy+9.6}L${qx},${qy+5}L${qx-7},${qy+9.6}L${qx-4.8},${qy+1.6}L${qx-11},${qy-3.4}L${qx-3.2},${qy-3.4}Z" fill="#7a5ae0" stroke="var(--bg)" stroke-width="1.5"/><text class="lbb" x="${qx}" y="${qy-18}" text-anchor="middle">sökning: ”gångtrafik”</text>`;
+$("#ai-cap").textContent="Närmast sökningen: "+near.map(n=>n[0][0]).join(", ").replace(/, ([^,]*)$/," och $1")+". Illustration av principen, inte riktiga data.";
+el.innerHTML=svg(W,H,"Illustration av ett embedding-rum där sökningen gångtrafik hamnar närmast grönstråk, vandringsleder och trottoarer",s)});
+
+/* year ring */
+reg("f-ring",(el,W,H)=>{const cx=W/2,cy=H/2,R=Math.max(40,Math.min(W,H)/2-34),A=m=>(-90+m/12*360)*Math.PI/180,pt=(m,rr)=>[cx+Math.cos(A(m))*rr,cy+Math.sin(A(m))*rr];let s="";for(let m=0;m<12;m++){const a0=pt(m,R),a1=pt(m+1,R);s+=`<path d="M${a0[0].toFixed(1)},${a0[1].toFixed(1)}A${R},${R} 0 0 1 ${a1[0].toFixed(1)},${a1[1].toFixed(1)}" fill="none" stroke="${m%2?"#1d4466":"#163a59"}" stroke-width="13"/>`;if(m%3===0){const lp=pt(m+.5,R+22);s+=`<text class="ax" x="${lp[0].toFixed(1)}" y="${(lp[1]+4).toFixed(1)}" text-anchor="middle">${MON[m]}</text>`}}
+[2,5,8].forEach(m=>{[1,2].forEach(k=>{const p=pt(m+k+.5,R);s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#3fbcee" fill-opacity=".55"/>`})});
+[[4.3,"#f5b400"],[7.4,"#e3306b"]].forEach(([m,c])=>{const p=pt(m,R);s+=`<rect x="${(p[0]-6).toFixed(1)}" y="${(p[1]-6).toFixed(1)}" width="12" height="12" fill="${c}" transform="rotate(45 ${p[0].toFixed(1)} ${p[1].toFixed(1)})" class="ob"/>`});
+[2,5,8,11].forEach((m,i)=>{const p=pt(m+.6,R),lp=pt(m+.6,R-30);s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="10" fill="#3fbcee" class="ob"/><text class="lbb" style="font-size:12.5px" x="${lp[0].toFixed(1)}" y="${(lp[1]+4).toFixed(1)}" text-anchor="middle">.${i+1}</text>`});
+s+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" style="fill:#fff;font-size:${Math.min(30,R*.26).toFixed(0)}px;font-weight:900">2026.N</text>`;
+el.innerHTML=svg(W,H,"Årshjul med FME:s fyra släpp i mars, juni, september och december",s)});
+
+/* release train */
+const TR=[["Pro 3.7 och Enterprise 12.1","maj 2026",".NET 10 i Pro. Data Pipelines och Velocity i Enterprise.",0],["Enterprise 12.2","nov 2026","Reality Server och semantisk sökning (beta).",0],["Enterprise 12.3","maj 2027*","Sista versionen med GeoEvent Server.",1],["Enterprise 12.4","nov 2027*","GeoEvent Server borttagen.",1]];
+$("#f-train").innerHTML=TR.map(t=>`<div class="st${t[3]?" fu":""}"><b>${esc(t[0])}</b><span class="dt">${esc(t[1])}</span><p>${esc(t[2])}</p></div>`).join("");
+
+/* 2027: dates and conferences */
+const DATES=[["31 dec","Äldre demografiska kartlager pensioneras","","r"],["mars–dec","FME 2027.1–2027.4","ett släpp per kvartal","f"],["maj*","Enterprise 12.3","sista med GeoEvent Server","e"],["Q2","Web AppBuilder i ArcGIS Online","pensioneras med junireleasen","r"],["okt","Workforce-appen","lämnar appbutikerna","r"],["nov*","Enterprise 12.4","utan GeoEvent Server","e"]];
+$("#f-dates").innerHTML=DATES.map(d=>`<li class="${d[3]}"><b>${esc(d[0])}</b><span>${esc(d[1])}${d[2]?`<small>${esc(d[2])}</small>`:""}</span></li>`).join("");
+const CONF=[["9–10 feb","FedGIS","Washington DC"],["7–8 mars","Partner Conference","Palm Springs"],["9–12 mars","Developer and Technology Summit","Palm Springs och virtuellt"],["6–8 apr","European Infrastructure Management & GIS Conference","Frankfurt"],["13–15 apr","Geodesign Summit","Redlands"],["10–12 maj","Energy Resources GIS Conference","The Woodlands, Texas"],["10–11 juli","Safety and Security, Education och Global Distributor Summit","San Diego"],["11 juli","GIS Leadership Summit","San Diego"],["12–16 juli","Esri User Conference","San Diego och virtuellt","k"],["26–28 okt","Infrastructure Management & GIS Conference","Palm Springs och virtuellt"],["november","Esri Sverige Användardag 2027","datum kommer","s"],["6–7 dec","European Partner Conference","Frankfurt"],["7–9 dec","European Developer & Technology Summit","Frankfurt"]];
+$("#f-conf").innerHTML=CONF.map(c=>`<li class="u ${c[3]||""}"><b>${esc(c[0])}</b><span>${esc(c[1])}<em>, ${esc(c[2])}</em></span></li>`).join("");
+
+/* archive sheet */
+const AF={t:"all",q:""};
+const chips=[["all","Alla",SRC.length,""],...thCount.map(t=>[t.k,TH[t.k][0],t.v,TH[t.k][1]]),["r","Avveckling",SRC.filter(s=>s[5].includes("r")).length,"#f26b3a"],["a","AI",SRC.filter(s=>s[5].includes("a")).length,"#7a5ae0"]];
+$("#chips").innerHTML=chips.map(c=>`<button class="chip" type="button" data-t="${c[0]}" aria-pressed="${c[0]==="all"}">${c[3]?`<i style="background:${c[3]}"></i>`:""}${esc(c[1])} ${c[2]}</button>`).join("");
+function renderArch(){const q=AF.q.trim().toLowerCase();const list=SRC.filter(s=>(AF.t==="all"||(AF.t==="r"?s[5].includes("r"):AF.t==="a"?s[5].includes("a"):s[4]===AF.t))&&(!q||(s[2]+" "+s[3]).toLowerCase().includes(q)));$("#acount").textContent=`Visar ${list.length} av ${SRC.length}, grupperade efter månaden då de uppmärksammades.`;let h="";for(let m=1;m<=12;m++){const ms=list.filter(s=>s[0]===m);if(!ms.length)continue;h+=`<h3>${MONL[m-1][0].toUpperCase()+MONL[m-1].slice(1)}</h3><ul>${ms.map(s=>`<li><span class="sw" style="background:${TH[s[4]][1]}"></span><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[2])}</a><small>${esc(s[3])}, ${esc(TH[s[4]][0].toLowerCase())}</small></li>`).join("")}</ul>`}$("#alist").innerHTML=h||"<p>Inga källor matchar. Prova ett annat ord eller välj Alla.</p>"}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;AF.t=b.dataset.t;$$(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderArch()});
+$("#q").addEventListener("input",e=>{AF.q=e.target.value;renderArch()});
+renderArch();
+const sheet=$("#sheet");let wasAuto=false;
+function openSheet(){wasAuto=A.on&&A.auto;if(wasAuto){A.auto=false;segFill(0);ui()}sheet.hidden=false;$("#shClose").focus()}
+function closeSheet(){sheet.hidden=true;if(wasAuto&&A.on){A.auto=true;armAuto();ui()}}
+$$("[data-open=sheet]").forEach(b=>b.addEventListener("click",openSheet));$("#shClose").addEventListener("click",closeSheet);
+
+/* story: one card at a time; tap right for next, left for previous, or swipe */
+const SP=$$("#ph .cd");let cur=0;
+$("#seg").innerHTML=SP.map(()=>`<i><b></b></i>`).join("");
+const SEG=$$("#seg i");
+function segPaint(){SEG.forEach((b,i)=>{b.classList.toggle("done",i<cur);b.querySelector("b").style.transform=""})}
+function segFill(f){const b=SEG[cur]&&SEG[cur].querySelector("b");if(b)b.style.transform=`scaleX(${f.toFixed(3)})`}
+let shown=0,ORI=null;
+function countUp(c){const b=c.querySelector(".big");if(!b)return;const txt=b.dataset.t??(b.dataset.t=b.textContent);const m=txt.replace(/[\s\u00a0]/g,"").match(/^(\d+)$/);if(!m)return;const N=+m[1],from=N>=1900&&N<=2100?N-26:0,T0=performance.now()+120,D=750;const step=now=>{const k=Math.max(0,Math.min(1,(now-T0)/D)),e=1-Math.pow(1-k,3);b.textContent=k<1?nf(Math.round(from+(N-from)*e)):txt;if(k<1&&SP[cur]===c)requestAnimationFrame(step);else b.textContent=txt};requestAnimationFrame(step)}
+function show(i){const fwd=i>=shown;shown=i;SP.forEach((s,j)=>{s.classList.toggle("on",j===i);s.setAttribute("aria-hidden",j!==i)});if(RM)return;const c=SP[i],o=ORI||[fwd?88:12,50];ORI=null;const fx=$("#fx");fx.style.setProperty("--ox",o[0]+"%");fx.style.setProperty("--oy",o[1]+"%");fx.style.background=getComputedStyle(c).getPropertyValue("--acc").trim()||"#3fbcee";fx.classList.remove("go");void fx.offsetWidth;fx.classList.add("go");c.classList.remove("in");[...c.children].forEach((el,k)=>el.style.animationDelay=(170+k*55)+"ms");void c.offsetWidth;c.classList.add("in");countUp(c)}
+function setCur(i,at){if(i===cur)return;SP[cur].style.setProperty("--pulse",0);cur=i;show(i);segPaint();mixFor(cur,at);armAuto(at)}
+function go(i,at){i=Math.max(0,Math.min(SP.length-1,i));setCur(i,at)}
+let px0=null,py0=0,pt0=0;
+$("#ph").addEventListener("pointerdown",e=>{px0=e.clientX;py0=e.clientY;pt0=performance.now()},{passive:true});
+$("#ph").addEventListener("pointerup",e=>{if(px0==null)return;const dx=e.clientX-px0,dy=e.clientY-py0;const x0=px0;px0=null;if(!sheet.hidden)return;if(e.target.closest("a,button,input,#bar"))return;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){ORI=dx<0?[90,50]:[10,50];go(cur+(dx<0?1:-1));return}if(Math.abs(dx)>12||Math.abs(dy)>12||performance.now()-pt0>600)return;const r=$("#ph").getBoundingClientRect();ORI=[(x0-r.left)/r.width*100,(py0-r.top)/r.height*100];go(cur+((x0-r.left)<r.width*.3?-1:1))});
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input"))return;if(!sheet.hidden){if(e.key==="Escape")closeSheet();return}if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}else if(e.key===" "){e.preventDefault();$("#bPlay").click()}});
+$("#bSelf").addEventListener("click",()=>go(1));
+show(0);segPaint();
+
+/* music. Calm stems (pad, drums) loop on a 128 bpm grid, the happy middle runs at 160 bpm, the finale is back at 128.
+   The grids start together and meet every 7.5 s, so every switch lands on a shared downbeat.
+   pos() is what the listener hears now (output latency removed); every visual follows it.
+   The first two stems load before playback starts; the rest follow in the background and join in phase. */
+const STEMS=["pad","beat","chip","drive"],SB=7.5,BDC=60/128,BDH=60/160,HS=12,HE=60;
+const MIX={cover:[.9,0,0,0,900],dark:[.9,.55,0,0,16000],light:[.85,.45,0,0,12000],happy:[0,0,0,0,16000],finale:[0,0,.78,.5,18000],end:[0,0,.78,.5,18000]};
+const isH=i=>SP[i].dataset.mix==="happy",bd=i=>isH(i)?BDH:BDC;
+const A={ctx:null,on:false,auto:false,t0:0,g:{},mute:false,loading:false,hb:null,hap:null,hapOn:false,lead:0,bufs:{},src:{},ended:false};
+let nextAt=Infinity,startAt=0,lastBeat=-1,looping=false;
+const stat=$("#stat");let noteT=0;function note(t,ms){stat.textContent=t;stat.hidden=!t;clearTimeout(noteT);if(t&&ms)noteT=setTimeout(()=>{stat.hidden=true},ms)}
+const LEAD=.25;
+function heardTime(){const c=A.ctx;if(c.getOutputTimestamp){const ts=c.getOutputTimestamp();if(ts&&ts.contextTime>0&&ts.performanceTime>0)return Math.min(c.currentTime,ts.contextTime+(performance.now()-ts.performanceTime)/1000)}return c.currentTime-(c.outputLatency||0)-(c.baseLatency||0)}
+const pos=()=>A.ctx?heardTime()-A.t0:0,ctxPos=()=>A.ctx?A.ctx.currentTime-A.t0:0;
+const qz=(t,s)=>Math.ceil(t/s-1e-6)*s;
+function ramp(param,v,T,tau){const now=A.ctx.currentTime;param.cancelScheduledValues(now);param.setValueAtTime(param.value,now);param.setTargetAtTime(v,T,tau)}
+function setHappy(on,T){if(on===A.hapOn||!A.hb)return;A.hapOn=on;const g=A.g.happy.gain;
+if(on){const s=A.ctx.createBufferSource();s.buffer=A.hb;s.loop=true;s.loopStart=HS+A.lead;s.loopEnd=HE+A.lead;s.connect(A.g.happy);if(A.hap){try{A.hap.stop(T)}catch(_){}}s.start(T,A.lead);A.hap=s;ramp(g,0,A.ctx.currentTime,.01);g.setValueAtTime(0,T);g.setTargetAtTime(1,T,.06)}
+else{ramp(g,0,T,.3);const s=A.hap;A.hap=null;if(s){try{s.stop(T+2.5)}catch(_){}}}}
+function mixFor(i,at){if(!A.ctx||!A.lp||A.ended)return;const h=isH(i),m=MIX[SP[i].dataset.mix]||MIX.light;let T;
+if(at!=null)T=A.t0+at;else T=A.t0+qz(ctxPos()+.05,h!==A.hapOn?(h?4*BDH:BDC):bd(i));
+T=Math.max(T,A.ctx.currentTime+.01);
+STEMS.forEach((n,j)=>ramp(A.g[n].gain,m[j],T,n==="beat"||n==="drive"?.02:(h?.25:.18)));ramp(A.lp.frequency,m[4],T,.25);setHappy(h,T)}
+function armAuto(at){if(!A.ctx)return;const p=pos(),bar=4*bd(cur);startAt=at!=null?at:p;let n=qz((at!=null?at:qz(p,bar))+(+SP[cur].dataset.bars||4)*4*BDC,bar);if(cur<SP.length-1&&isH(cur+1)!==isH(cur))n=qz(n,SB);nextAt=n;segFill(0)}
+function ui(){const playing=A.on&&A.auto;$("#pIcon").setAttribute("d",playing?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M4 2l10 6-10 6z");$("#bPlay").setAttribute("aria-label",A.loading?"Laddar musiken":playing?"Pausa":"Spela");const mb=$("#bMute");mb.setAttribute("aria-pressed",A.mute);mb.setAttribute("aria-label",A.mute?"Slå på ljudet":"Stäng av ljudet")}
+function onBeat(bi){$$("#f-cover .pc.hit").forEach(x=>x.classList.remove("hit"));if(cur===0&&!RM){const el=$(`#f-cover .pc[data-k="${bi%SRC.length}"]`);if(el)el.classList.add("hit")}}
+function loop(){requestAnimationFrame(loop);if(!A.ctx||!A.on)return;const p=pos();if(p<0)return;const b=p/bd(cur),bi=Math.floor(b);if(bi!==lastBeat){lastBeat=bi;if(bi%2===0)onBeat(bi/2)}if(A.auto){segFill(Math.max(0,Math.min(1,(p-startAt)/(nextAt-startAt))));if(p>=nextAt-LEAD){if(cur<SP.length-1)go(cur+1,nextAt);else if(p>=nextAt)outro()}}if(!RM){const v=Math.exp(-((b%2)/2)*4).toFixed(3);SP[cur].style.setProperty("--pulse",v)}}
+function addSource(n,when){const c=A.ctx;if(!A.bufs[n]||A.src[n])return;const w=when??c.currentTime+.05,off=(((w-A.t0)%60)+60)%60;const s=c.createBufferSource();s.buffer=A.bufs[n];s.loop=true;s.loopStart=.5+A.lead;s.loopEnd=60.5+A.lead;s.connect(A.g[n]);s.start(w,.5+A.lead+off);A.src[n]=s}
+function startSources(){const c=A.ctx,when=c.currentTime+.12;A.t0=when;A.src={};STEMS.forEach(n=>{const g=A.g[n].gain;g.cancelScheduledValues(0);g.value=0;addSource(n,when)});const hg=A.g.happy.gain;hg.cancelScheduledValues(0);hg.value=0;A.hap=null;A.hapOn=false;A.ended=false;lastBeat=-1;ramp(A.master.gain,A.mute?0:.9,c.currentTime,.01)}
+function outro(){const c=A.ctx,T=c.currentTime+.02,D=1.6;[...Object.values(A.src),A.hap].filter(Boolean).forEach(s=>{s.playbackRate.cancelScheduledValues(T);s.playbackRate.setValueAtTime(1,T);s.playbackRate.exponentialRampToValueAtTime(.05,T+D);try{s.stop(T+D+.05)}catch(_){}});const mg=A.master.gain;mg.cancelScheduledValues(T);mg.setValueAtTime(A.mute?0:.9,T);mg.setTargetAtTime(0,T+D*.55,.18);A.src={};A.hap=null;A.hapOn=false;A.ended=true;A.on=false;A.auto=false;segFill(1);ui()}
+const emb=window.EMB_AUDIO||{},b64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
+async function loadBuf(n){let ab;if(emb[n])ab=b64(emb[n]);else{const res=await fetch(n+".mp3");if(!res.ok)throw new Error(n);ab=await res.arrayBuffer()}return await new Promise((ok,ko)=>A.ctx.decodeAudioData(ab,ok,ko))}
+/* iPhone: let Web Audio play even with the ring switch on silent */
+function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(_){}if(!(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))||A.unl)return;try{const n=800,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);const a=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"})));a.loop=true;a.setAttribute("playsinline","");a.play().catch(()=>{});A.unl=a}catch(_){}}
+async function startMusic(){unlockIOS();if(A.ctx){if(A.ctx.state==="suspended")await A.ctx.resume();if(A.unl)A.unl.play().catch(()=>{});if(A.ended){startSources();mixFor(cur)}A.on=true;A.auto=true;armAuto();ui();return}const C=window.AudioContext||window.webkitAudioContext;if(!C){note("Ljudet stöds inte här. Tryck dig igenom korten i stället.",5000);return}
+const ctx=new C();A.ctx=ctx;A.loading=true;ui();note("Laddar musiken…");
+try{const master=ctx.createGain();master.gain.value=A.mute?0:.9;const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.Q.value=.7;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=5;lp.connect(comp);comp.connect(master);master.connect(ctx.destination);A.master=master;A.lp=lp;
+[...STEMS,"happy"].forEach(n=>{const g=ctx.createGain();g.gain.value=0;g.connect(lp);A.g[n]=g});
+const [pad,beat]=await Promise.all(["pad","beat"].map(loadBuf));A.bufs.pad=pad;A.bufs.beat=beat;
+/* some MP3 decoders keep the encoder delay; shift the loop window by it so every stem loops on the beat */
+A.lead=pad.duration-61>.015?1105/48000:0;
+startSources();A.on=true;A.auto=true;A.loading=false;mixFor(cur);armAuto();ui();note("");if(!looping){looping=true;loop()}
+["happy","chip","drive"].forEach(n=>loadBuf(n).then(b=>{A.bufs[n]=b;if(n==="happy"){A.hb=b;if(isH(cur)&&!A.ended)mixFor(cur)}else if(!A.ended)addSource(n)}).catch(e=>console.error(n,e)))}
+catch(e){console.error(e);A.loading=false;try{ctx.close()}catch(_){}A.ctx=null;note(location.protocol==="file:"?"Musiken kan inte läsas in när sidan öppnas från disken. Använd den fristående filen.":"Musiken kunde inte laddas. Tryck dig igenom korten i stället.",6000);ui()}}
+function pause(){if(!A.ctx)return;A.ctx.suspend();if(A.unl)A.unl.pause();A.on=false;A.auto=false;segFill(0);ui()}
+$("#bPlay").addEventListener("click",()=>{if(A.loading)return;if(A.on&&A.auto)pause();else startMusic()});
+$("#bStart").addEventListener("click",()=>{if(!A.loading)startMusic()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const i=SP.indexOf(document.getElementById(b.dataset.go));if(i>=0){e.stopPropagation();go(i)}});
+$("#bAgain").addEventListener("click",()=>{go(0);if(!A.loading)startMusic()});
+$("#bMute").addEventListener("click",()=>{A.mute=!A.mute;if(A.master)A.master.gain.setTargetAtTime(A.mute?0:.9,A.ctx.currentTime,.05);ui()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&A.on)pause()});
+Object.values(FIG).forEach(f=>f());
+ui();
+}
+</script>
+</body>
+</html>
